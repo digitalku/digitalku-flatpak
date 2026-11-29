@@ -1,6 +1,6 @@
 # Where this stands
 
-Last worked on 2026-11-07. Read this, then README.md. A release follows
+Last worked on 2026-11-29. Read this, then README.md. A release follows
 RELEASING.md.
 
 ## Done
@@ -143,6 +143,28 @@ RELEASING.md.
   (app commit `d80601a3…`), 219 objects in the dry run, nothing deleted. A fresh
   installation reads 0.3.0 from the live remote, signature verified. The delta
   from 0.2.10 is **153,891 bytes**.
+
+- **The thirteenth release**, 2026-11-29: Roost 0.4.0 (`v0.4.0`, not pushed
+  yet): a window opens a library another Roost shares on the network
+  (ADR-0074), sharing works from this Flatpak at last (`--share=network`), and
+  the Flatpak talks to `org.freedesktop.secrets`, so the key a library on
+  another computer gives is sealed by the keyring instead of the password
+  being asked at every open. No new npm packages. Tried before publishing with
+  **two** Flatpak 0.4.0 windows in an isolated installation, one sharing on
+  the LAN and one connecting: pairing, pictures, a tag in the journal, and a
+  token sealed `v11` (the keyring) once the desktop was named. Published as
+  stable `8c2d1b08a9344ea7bb636dec35e97ea6cf291e46ee6cbb0680c51a7c87ffe0fa`
+  (app commit `5afdf580…`), 181 files in the dry run, nothing deleted. A fresh
+  installation reads 0.4.0 from the live remote. The delta from 0.3.0 is
+  **120,115 bytes**.
+
+  **For the next try of a Flatpak window**: `flatpak run --env=XDG_STATE_HOME=…`
+  is ignored, so a test window writes into the owner's own
+  `~/.var/app/com.digitalku.roost/.local/state/roost/` (recent list, paired
+  devices, `remote-client/`). It did on 2026-11-29 and was cleaned by hand;
+  back that directory up and restore it around a test. And a shell without
+  `XDG_CURRENT_DESKTOP` makes Chromium choose its plain-text store, so name
+  the desktop (`XDG_CURRENT_DESKTOP=GNOME`) before judging the keyring.
 
 The owner's own Roost moved to this remote the same day, in the system
 installation.
