@@ -182,11 +182,16 @@ installation.
   installation installed 0.1.0 from the live remote in 3 s (4.1 MB),
   signature verified.
 
-  **For an assistant's shell**: there `flatpak run` fails with *Can't find
-  source path /run/user/1000/doc/by-app/…*, the documents portal being out
-  of its reach. Add `--no-documents-portal`; for the scripts, put a wrapper
-  named `ostree` first in `PATH` that runs
-  `flatpak run --no-documents-portal --command=ostree org.flatpak.Builder`.
+  **When `flatpak run` fails with *Can't find source path
+  /run/user/1000/doc/by-app/…***, for every app and from any terminal, the
+  documents portal has lost its mount: `xdg-document-portal` still runs, but
+  `/run/user/1000/doc` is a plain tmpfs directory (`stat -f -c %T` says
+  `tmpfs`, not `fuseblk`). `systemctl --user restart
+  xdg-document-portal.service` mounts it again. On 2026-12-03 it had been
+  gone since some time after the 2026-11-30 boot; the Shotter release went out
+  around it with `--no-documents-portal` and a wrapper named `ostree` first in
+  `PATH` running `flatpak run --no-documents-portal --command=ostree
+  org.flatpak.Builder`, which is no longer needed.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
