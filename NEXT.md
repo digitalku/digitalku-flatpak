@@ -170,7 +170,7 @@ The owner's own Roost moved to this remote the same day, in the system
 installation.
 
 - **The second application**, 2026-12-03: Shotter 0.1.0 (`v0.1.0` in
-  `../../shotter`, pushed), screenshots and screen recordings for
+  `../shotter`, pushed; it moved there from `../../shotter` the same day), screenshots and screen recordings for
   GNOME, in Rust with GTK 4. Listed with `apps/com.digitalku.shotter.conf`,
   its icons under `site/icons/` and a card in `site/index.html`. Built by
   Shotter's `packaging/flatpak/build-release.sh` on `org.gnome.Platform//51`,
@@ -187,11 +187,24 @@ installation.
   documents portal has lost its mount: `xdg-document-portal` still runs, but
   `/run/user/1000/doc` is a plain tmpfs directory (`stat -f -c %T` says
   `tmpfs`, not `fuseblk`). `systemctl --user restart
-  xdg-document-portal.service` mounts it again. On 2026-12-03 it had been
-  gone since some time after the 2026-11-30 boot; the Shotter release went out
-  around it with `--no-documents-portal` and a wrapper named `ostree` first in
-  `PATH` running `flatpak run --no-documents-portal --command=ostree
-  org.flatpak.Builder`, which is no longer needed.
+  xdg-document-portal.service` mounts it again. The cause, found the same
+  day: a private D-Bus session (`dbus-run-session`) that starts the portals
+  while `XDG_RUNTIME_DIR` is still the desktop's. Its own documents portal
+  takes over `/run/user/1000/doc` and unmounts it on leaving. Shotter's
+  `scripts/headless.sh` did that until its commit `90dc88f`. The Shotter 0.1.0
+  release went out around it with `--no-documents-portal` and a wrapper named
+  `ostree` first in `PATH` running `flatpak run --no-documents-portal
+  --command=ostree org.flatpak.Builder`, which is no longer needed.
+
+- **Shotter 0.2.0**, 2026-12-03 (`v0.2.0`, not pushed yet): History, a week
+  of screenshots whose annotations stay editable; the editor saves on
+  closing; Copy in the trimmer. Published as stable
+  `06440a9417ca36a8e302df027e4b492412c8c8a67396640c24330aa7551e80b0` (app
+  commit `d3551d75…`), with a static delta from 0.1.0; 62 files in the dry
+  run, nothing deleted. A fresh installation installed 0.2.0 from the live
+  remote in 3 s, signature verified. `flatpak remote-info` still said
+  `Version: 0.1.0` until `flatpak update --appstream digitalku` fetched the
+  new appstream; `remote-ls --updates` then offered 0.2.0.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
