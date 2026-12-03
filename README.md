@@ -225,6 +225,11 @@ command. **A new application is added to it by hand**, beside its
 Roost's icons are copies of `assets/brand/icon-256.png` and `roost-icon.svg`
 in the Roost repository. When the brand changes there, copy them again.
 
+An icon drawn on GNOME's 128px grid, like Shotter's, has a margin around its
+body and looks smaller on the page than Roost's, which fills its frame. Its
+`<img>` carries `class="grid-icon"`, which scales it up to match; the file
+stays a plain copy of the application's icon.
+
 ## 7. Not done yet
 
 - The first real publish (§4).

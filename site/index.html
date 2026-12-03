@@ -77,6 +77,10 @@
   .card + .card { margin-top: 16px; }
   .app { display: grid; grid-template-columns: 72px 1fr; gap: 16px 20px; align-items: start; }
   .app img { width: 72px; height: 72px; }
+  /* An icon drawn on GNOME's 128px grid leaves a margin around its body
+     (Shotter's spans x 12-116, y 12-120); scaled by 128/108 it is as large
+     as an icon that fills its frame, like Roost's. */
+  .app img.grid-icon { transform: scale(1.185); }
   .app h3 { margin: 0; font-size: 20px; }
   .app .summary { margin: 2px 0 14px; color: var(--muted); }
   .app .wide { grid-column: 1 / -1; }
@@ -172,7 +176,7 @@
       </div>
     </article>
     <article class="card app">
-      <img src="icons/com.digitalku.shotter.svg" alt="" width="72" height="72">
+      <img class="grid-icon" src="icons/com.digitalku.shotter.svg" alt="" width="72" height="72">
       <div>
         <h3>Shotter</h3>
         <p class="summary">Take screenshots and screen recordings on GNOME, then mark
