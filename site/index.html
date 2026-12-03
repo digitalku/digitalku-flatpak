@@ -74,6 +74,7 @@
     border-radius: 12px;
     padding: 20px;
   }
+  .card + .card { margin-top: 16px; }
   .app { display: grid; grid-template-columns: 72px 1fr; gap: 16px 20px; align-items: start; }
   .app img { width: 72px; height: 72px; }
   .app h3 { margin: 0; font-size: 20px; }
@@ -168,6 +169,21 @@
       </div>
       <div class="wide">
         <div class="command"><code>flatpak install https://flatpak.digitalku.com/com.digitalku.roost.flatpakref</code><button class="copy" type="button">Copy</button></div>
+      </div>
+    </article>
+    <article class="card app">
+      <img src="icons/com.digitalku.shotter.svg" alt="" width="72" height="72">
+      <div>
+        <h3>Shotter</h3>
+        <p class="summary">Take screenshots and screen recordings on GNOME, then mark
+          them up or trim them.</p>
+        <div class="actions">
+          <a class="button" href="com.digitalku.shotter.flatpakref">Install</a>
+          <a href="https://github.com/digitalku/shotter">github.com/digitalku/shotter</a>
+        </div>
+      </div>
+      <div class="wide">
+        <div class="command"><code>flatpak install https://flatpak.digitalku.com/com.digitalku.shotter.flatpakref</code><button class="copy" type="button">Copy</button></div>
       </div>
     </article>
   </section>

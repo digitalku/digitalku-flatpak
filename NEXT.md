@@ -1,6 +1,6 @@
 # Where this stands
 
-Last worked on 2026-11-29. Read this, then README.md. A release follows
+Last worked on 2026-12-03. Read this, then README.md. A release follows
 RELEASING.md.
 
 ## Done
@@ -168,6 +168,25 @@ RELEASING.md.
 
 The owner's own Roost moved to this remote the same day, in the system
 installation.
+
+- **The second application**, 2026-12-03: Shotter 0.1.0 (`v0.1.0` in
+  `../../shotter`, not pushed yet), screenshots and screen recordings for
+  GNOME, in Rust with GTK 4. Listed with `apps/com.digitalku.shotter.conf`,
+  its icons under `site/icons/` and a card in `site/index.html`. Built by
+  Shotter's `packaging/flatpak/build-release.sh` on `org.gnome.Platform//51`,
+  whose runtime already carries gst-launch, ffmpeg and, through
+  `codecs-extra`, x264; only wl-copy is built. The GNOME 51 SDK and
+  `rust-stable//26.08` were installed for it. Published as stable
+  `17fff6d922124b8c2cd14b90da3f40e707a2b01a35cee9c1a446aee39e7629f2` (app
+  commit `03f551af…`), 119 files in the dry run, nothing deleted. A fresh
+  installation installed 0.1.0 from the live remote in 3 s (4.1 MB),
+  signature verified.
+
+  **For an assistant's shell**: there `flatpak run` fails with *Can't find
+  source path /run/user/1000/doc/by-app/…*, the documents portal being out
+  of its reach. Add `--no-documents-portal`; for the scripts, put a wrapper
+  named `ostree` first in `PATH` that runs
+  `flatpak run --no-documents-portal --command=ostree org.flatpak.Builder`.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
