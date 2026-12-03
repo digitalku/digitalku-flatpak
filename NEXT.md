@@ -206,6 +206,27 @@ installation.
   `Version: 0.1.0` until `flatpak update --appstream digitalku` fetched the
   new appstream; `remote-ls --updates` then offered 0.2.0.
 
+- **Remotter 0.1.0**, 2026-12-03, the remote's third application
+  (`../remotter`, tag `v0.1.0`, not pushed yet): Digitalku's fork of
+  Remmina 1.4.41 for customer service, RDP/VNC/SSH, TLS security level 0 by
+  default for Windows 7, full connection error reports, History and a
+  per-protocol default user. Listed with `apps/com.digitalku.remotter.conf`,
+  `site/icons/com.digitalku.remotter.{svg,png}` and a card on the landing
+  page. Its manifest (`packaging/flatpak/com.digitalku.remotter.yml`) builds
+  FreeRDP 3.34.1, LibVNCServer, libssh, VTE for GTK 3 and the tray indicator
+  on the GNOME 51 runtime. Published as stable
+  `6fd80c2e375988e07902c8c4a0771a7d3ac45d162c967ce68e4a11a29d47ea67` (app
+  commit `1a081766…`); 679 files in the dry run, nothing deleted; 4.5 MB to
+  download, 11.1 MB installed. A fresh installation installed 0.1.0 from the
+  live remote in 3 s, signature verified.
+
+  Found while testing it in the sandbox, worth knowing for any GTK 3 app:
+  the desktop's Yaru-dark theme is missing there and GTK 3 then falls back to
+  light Adwaita, dropping the dark variant (Remotter names Adwaita itself and
+  reads the colour scheme from the settings portal); and Ubuntu's
+  AppIndicator extension searches only the `IconThemePath` an item sends, so
+  a sandbox path there gives a "⋯" placeholder.
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:
