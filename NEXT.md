@@ -227,6 +227,28 @@ installation.
   AppIndicator extension searches only the `IconThemePath` an item sends, so
   a sandbox path there gives a "⋯" placeholder.
 
+- **Remotter 0.2.0**, 2026-12-03 (`v0.2.0`, not pushed yet: the owner says
+  when): Quick Connect's Auto protocol (RDP or VNC, found by probing), SSH
+  removed entirely (no libssh, no VTE in the manifest any more), a Login tab
+  in Preferences, a connection window that grows to the remote screen, and
+  error reports that say how far a connection got. Published as stable
+  `94d4a14727b561bc0e8012864c559f8a92931125ac7e3e36b36f8332fe54d6cf` (app
+  commit `ca1ba267…`), with a static delta from 0.1.0; 84 files in the dry
+  run, nothing deleted; 3.8 MB to download, 9.5 MB installed. A fresh
+  installation installed 0.2.0 from the live remote in 2 s, signature
+  verified. `apps/com.digitalku.remotter.conf` and the landing page card
+  say RDP and VNC now.
+
+  Its metainfo is the first here with screenshots on this remote:
+  `site/screenshots/com.digitalku.remotter/0.2.0/{main,login,saved}.png`,
+  served as `https://flatpak.digitalku.com/screenshots/…`. **Upload them
+  before building**: `appstreamcli compose` (inside flatpak-builder)
+  downloads every screenshot and silently drops the ones it cannot fetch
+  (the hint is `screenshot-download-error`), so a build made before the
+  upload ships none. They went up alone first, with `lib.sh`'s `s3 cp`;
+  the full `upload.sh` afterwards also sent `site/screenshots/shotter/`,
+  which another session had added for Shotter.
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:
