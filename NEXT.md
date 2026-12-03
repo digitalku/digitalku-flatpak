@@ -196,7 +196,7 @@ installation.
   `ostree` first in `PATH` running `flatpak run --no-documents-portal
   --command=ostree org.flatpak.Builder`, which is no longer needed.
 
-- **Shotter 0.2.0**, 2026-12-03 (`v0.2.0`, not pushed yet): History, a week
+- **Shotter 0.2.0**, 2026-12-03 (`v0.2.0`, pushed): History, a week
   of screenshots whose annotations stay editable; the editor saves on
   closing; Copy in the trimmer. Published as stable
   `06440a9417ca36a8e302df027e4b492412c8c8a67396640c24330aa7551e80b0` (app
