@@ -170,7 +170,7 @@ The owner's own Roost moved to this remote the same day, in the system
 installation.
 
 - **The second application**, 2026-12-03: Shotter 0.1.0 (`v0.1.0` in
-  `../../shotter`, not pushed yet), screenshots and screen recordings for
+  `../../shotter`, pushed), screenshots and screen recordings for
   GNOME, in Rust with GTK 4. Listed with `apps/com.digitalku.shotter.conf`,
   its icons under `site/icons/` and a card in `site/index.html`. Built by
   Shotter's `packaging/flatpak/build-release.sh` on `org.gnome.Platform//51`,
