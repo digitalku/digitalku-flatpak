@@ -248,6 +248,26 @@ installation.
   the full `upload.sh` afterwards also sent `site/screenshots/shotter/`,
   which another session had added for Shotter.
 
+- **Shotter 0.3.0**, 2026-12-03 (`v0.3.0`, not pushed yet): several monitors
+  (Quick Area on every monitor, Full Screen of the monitor under the
+  pointer, a ScreenCast restore token per monitor) and global shortcuts
+  through the GlobalShortcuts portal, off until turned on. Published as
+  stable `44fe3b23dc870176806d6c8b8af13b5728426386cd2e231e9a4498752ca47152`
+  (app commit `8e999bda…`), 65 files in the dry run, nothing deleted; 4.3 MB
+  to download. The delta from 0.2.0 is **840,153 bytes**
+  (`deltas/Bk/…-RP/…`). A fresh installation installed 0.3.0 from the live
+  remote, and its appstream lists the five screenshots in
+  `site/screenshots/shotter/`, which had gone up with Remotter 0.2.0's
+  upload before this build, so compose kept them.
+
+  Worth knowing for any app here: GNOME 50's GlobalShortcuts portal is
+  version 1 (no ConfigureShortcuts; GNOME Settings, under Apps, rebinds
+  the keys), and a screenshot without a dialog from an app that is not in
+  front fails until the user has allowed it ("Only the focused app is
+  allowed to show a system access dialog"). A host build has to register
+  its app ID with the portals (`org.freedesktop.host.portal.Registry`) for
+  either to be kept under its own name.
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:
