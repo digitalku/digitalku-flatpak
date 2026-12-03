@@ -248,7 +248,7 @@ installation.
   the full `upload.sh` afterwards also sent `site/screenshots/shotter/`,
   which another session had added for Shotter.
 
-- **Shotter 0.3.0**, 2026-12-03 (`v0.3.0`, not pushed yet): several monitors
+- **Shotter 0.3.0**, 2026-12-03 (`v0.3.0`, pushed with branch `main`): several monitors
   (Quick Area on every monitor, Full Screen of the monitor under the
   pointer, a ScreenCast restore token per monitor) and global shortcuts
   through the GlobalShortcuts portal, off until turned on. Published as
