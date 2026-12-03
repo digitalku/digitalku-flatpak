@@ -268,6 +268,30 @@ installation.
   its app ID with the portals (`org.freedesktop.host.portal.Registry`) for
   either to be kept under its own name.
 
+- **MonitorDDC 1.6.0**, 2026-12-03, the remote's fourth application
+  (`../monitorddc`, commit `8bf3144`, tag `v1.6.0`, **not pushed yet**: the
+  owner says when): Digitalku's fork of Luminance 1.5.1, brightness and
+  contrast of external monitors over DDC/CI, built-in display control
+  removed. App id `com.digitalku.monitorddc` (lower case like the others,
+  chosen by the owner). Listed with `apps/com.digitalku.monitorddc.conf`,
+  `site/icons/com.digitalku.monitorddc.{svg,png}` (a full-bleed icon, so no
+  `grid-icon` class) and a card on the landing page. Its manifest
+  (`packaging/flatpak/com.digitalku.monitorddc.yml`) builds jansson 2.14
+  and ddcutil 2.2.5 on the GNOME 51 runtime. Published as stable
+  `77f66f4b4197e854a0c9b91c5bf51ffec3bb612377b2f17203a25e9ce89ce6d5` (app
+  commit `51f6ada0…`); 162 lines in the dry run, nothing deleted; 1.6 MB
+  installed. A fresh installation installed 1.6.0 from the live remote in
+  3 s, signature verified, and `-l` listed the owner's monitor from inside
+  the sandbox. No screenshots yet: the metainfo dropped Luminance's.
+
+  Worth knowing for this app: the sandbox reaches the monitors through
+  `--device=all`, but only once the **host** has the `ddcutil` package (its
+  udev rule tags `/dev/i2c-*` for the logged-in user, and it loads
+  `i2c-dev`). MonitorDDC checks for an `/dev/i2c-*` it can open and, if
+  there is none, shows the install command for the host's distribution,
+  read from `/run/host/os-release`. ddcutil 2.2.x does not build with
+  `--disable-udev`, and 2.2.7 does not build with `--disable-x11`.
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:
