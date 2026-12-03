@@ -207,7 +207,7 @@ installation.
   new appstream; `remote-ls --updates` then offered 0.2.0.
 
 - **Remotter 0.1.0**, 2026-12-03, the remote's third application
-  (`../remotter`, tag `v0.1.0`, not pushed yet): Digitalku's fork of
+  (`../remotter`, tag `v0.1.0`, pushed with branch `main`): Digitalku's fork of
   Remmina 1.4.41 for customer service, RDP/VNC/SSH, TLS security level 0 by
   default for Windows 7, full connection error reports, History and a
   per-protocol default user. Listed with `apps/com.digitalku.remotter.conf`,
