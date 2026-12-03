@@ -227,8 +227,7 @@ installation.
   AppIndicator extension searches only the `IconThemePath` an item sends, so
   a sandbox path there gives a "⋯" placeholder.
 
-- **Remotter 0.2.0**, 2026-12-03 (`v0.2.0`, not pushed yet: the owner says
-  when): Quick Connect's Auto protocol (RDP or VNC, found by probing), SSH
+- **Remotter 0.2.0**, 2026-12-03 (`v0.2.0`, pushed with branch `main`): Quick Connect's Auto protocol (RDP or VNC, found by probing), SSH
   removed entirely (no libssh, no VTE in the manifest any more), a Login tab
   in Preferences, a connection window that grows to the remote screen, and
   error reports that say how far a connection got. Published as stable
