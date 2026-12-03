@@ -269,8 +269,8 @@ installation.
   either to be kept under its own name.
 
 - **MonitorDDC 1.6.0**, 2026-12-03, the remote's fourth application
-  (`../monitorddc`, commit `8bf3144`, tag `v1.6.0`, **not pushed yet**: the
-  owner says when): Digitalku's fork of Luminance 1.5.1, brightness and
+  (`../monitorddc`, commit `8bf3144`, tag `v1.6.0`, pushed with branch
+  `main`): Digitalku's fork of Luminance 1.5.1, brightness and
   contrast of external monitors over DDC/CI, built-in display control
   removed. App id `com.digitalku.monitorddc` (lower case like the others,
   chosen by the owner). Listed with `apps/com.digitalku.monitorddc.conf`,
