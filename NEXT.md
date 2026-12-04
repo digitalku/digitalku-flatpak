@@ -302,6 +302,18 @@ installation.
   `flatpak remote-info` said 0.2.1 after `flatpak update --appstream
   digitalku`.
 
+- **Remotter 0.2.2**, 2026-12-04 (`v0.2.2`, not pushed yet): History shows
+  every entry as soon as a Quick Connect starts (the address field, which
+  also filters History, is emptied). Published as stable
+  `ccc7d4b1dea430f244c5aea8726a7d14f4cb1a805567bc01909e3897ec280e96` (app
+  commit `9d176b5a…`), nothing deleted; 3.8 MB to download, 9.5 MB
+  installed. The delta from 0.2.1 is **23,793 bytes** (`deltas/Q8/…-nR…`).
+
+  Signing: GNOME's passphrase prompt covers the screen and is cancelled
+  when another window takes the focus, which looks like `Operation
+  cancelled`. Copy the passphrase from the password manager first, then
+  run the priming line and paste it.
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:
