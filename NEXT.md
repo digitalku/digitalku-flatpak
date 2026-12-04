@@ -292,6 +292,16 @@ installation.
   read from `/run/host/os-release`. ddcutil 2.2.x does not build with
   `--disable-udev`, and 2.2.7 does not build with `--disable-x11`.
 
+- **Remotter 0.2.1**, 2026-12-04 (`v0.2.1`, not pushed yet): the close
+  confirmation has a "Don't ask again" box, and Preferences → General →
+  "Ask before closing a connection" turns it back on. Published as stable
+  `359e71442a4824fd692f9094433209d92481486b7d31d1f0b0cbd0a4ff3611a0` (app
+  commit `43c45036…`), nothing deleted; 3.8 MB to download, 9.5 MB
+  installed. The delta from 0.2.0 is **22,541 bytes** (`deltas/lN/…-Q8…`).
+  A fresh installation installed 0.2.1 from the live remote, and
+  `flatpak remote-info` said 0.2.1 after `flatpak update --appstream
+  digitalku`.
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:
@@ -299,6 +309,12 @@ terminal, which keeps the passphrase for ten minutes:
 ```sh
 echo test | gpg --local-user 61A0073CA3B4489283A0748371819AAD7FCB1E2F --clearsign > /dev/null && echo OK
 ```
+
+If that fails at once with `Operation cancelled` and no passphrase prompt,
+the agent (started by systemd) has no display to show pinentry on. From
+the same terminal, `export GPG_TTY=$(tty); gpg-connect-agent
+updatestartuptty /bye`, then the line above again. Run in the Claude
+app's message box with `!`, it never works: there is no terminal there.
 
 ## Next, in order
 
