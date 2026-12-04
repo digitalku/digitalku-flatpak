@@ -302,7 +302,7 @@ installation.
   `flatpak remote-info` said 0.2.1 after `flatpak update --appstream
   digitalku`.
 
-- **Remotter 0.2.2**, 2026-12-04 (`v0.2.2`, not pushed yet): History shows
+- **Remotter 0.2.2**, 2026-12-04 (`v0.2.2`, pushed with branch `main`): History shows
   every entry as soon as a Quick Connect starts (the address field, which
   also filters History, is emptied). Published as stable
   `ccc7d4b1dea430f244c5aea8726a7d14f4cb1a805567bc01909e3897ec280e96` (app
