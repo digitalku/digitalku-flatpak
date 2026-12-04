@@ -314,7 +314,7 @@ installation.
   cancelled`. Copy the passphrase from the password manager first, then
   run the priming line and paste it.
 
-- **Remotter 0.2.3**, 2026-12-04 (`v0.2.3`, not pushed yet): files copy and
+- **Remotter 0.2.3**, 2026-12-04 (`v0.2.3`, pushed with branch `main`): files copy and
   paste over RDP, both ways, and Preferences → General → "Hide the main
   window while connected" (off by default). Published as stable
   `42c04b7f0279e2f38b7c0d14a260888aa5de990d28061477f484e5159337fb60` (app
