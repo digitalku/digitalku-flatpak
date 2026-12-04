@@ -292,7 +292,7 @@ installation.
   read from `/run/host/os-release`. ddcutil 2.2.x does not build with
   `--disable-udev`, and 2.2.7 does not build with `--disable-x11`.
 
-- **Remotter 0.2.1**, 2026-12-04 (`v0.2.1`, not pushed yet): the close
+- **Remotter 0.2.1**, 2026-12-04 (`v0.2.1`, pushed with branch `main`): the close
   confirmation has a "Don't ask again" box, and Preferences → General →
   "Ask before closing a connection" turns it back on. Published as stable
   `359e71442a4824fd692f9094433209d92481486b7d31d1f0b0cbd0a4ff3611a0` (app
