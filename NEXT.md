@@ -1,6 +1,6 @@
 # Where this stands
 
-Last worked on 2026-12-03. Read this, then README.md. A release follows
+Last worked on 2026-12-05. Read this, then README.md. A release follows
 RELEASING.md.
 
 ## Done
@@ -320,6 +320,27 @@ installation.
   `42c04b7f0279e2f38b7c0d14a260888aa5de990d28061477f484e5159337fb60` (app
   commit `35a7a242…`), nothing deleted; 3.9 MB to download, 9.5 MB
   installed. The delta from 0.2.2 is **61,689 bytes** (`deltas/nR/…-Na…`).
+
+- **Termul 0.1.0**, 2026-12-05, the remote's fifth application
+  (`../termul`, commit `c67f411`, tag `v0.1.0`, **not pushed**: the GitHub
+  repository `digitalku/termul` is still to be made, though the homepage
+  already names it). A native SSH client for GNOME in Rust with GTK 4,
+  libadwaita and VTE, running OpenSSH's own `ssh` in each tab. Listed with
+  `apps/com.digitalku.termul.conf`, `site/icons/com.digitalku.termul.{svg,png}`
+  (a full-bleed icon, so no `grid-icon` class) and a card on the landing
+  page. Its manifest builds VTE 0.84.3 from the release tarball, which
+  bundles fast_float, fmt and simdutf, so the build stays offline; the GNOME
+  51 runtime already has OpenSSH 10.6, `ssh-sk-helper` and libfido2.
+  Published as stable
+  `3619cce6452231a728998ce059b6650241a9dcbf0f798791e0aea5919e148ba9` (app
+  commit `1d25f6b4…`); 148 lines in the dry run, nothing deleted. A fresh
+  installation installed 0.1.0 from the live remote in 3 s (1.2 MB to
+  download, 2.5 MB installed), signature verified.
+
+  Worth knowing for this app: YubiKey FIDO2 keys need `--device=all`
+  (`/dev/hidraw*`), and `~/.ssh` is mounted read-only; Termul keeps its own
+  known_hosts and keys under `~/.var/app/com.digitalku.termul`. PIV would
+  need a PKCS#11 module added to the manifest.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
