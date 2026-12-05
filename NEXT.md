@@ -342,7 +342,7 @@ installation.
   need a PKCS#11 module added to the manifest.
 
 - **Termul 0.2.0**, 2026-12-05 (`../termul`, commit `b761b28`, tag
-  `v0.2.0`, not pushed yet): with no default key, connecting asks whether
+  `v0.2.0`, pushed with branch `main`): with no default key, connecting asks whether
   to sign in with a password or a key and remembers the answer; terminal
   color schemes with a preview; an optional select to copy and right-click
   to paste (off by default). Published as stable
