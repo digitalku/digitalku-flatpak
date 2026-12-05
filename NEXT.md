@@ -322,9 +322,8 @@ installation.
   installed. The delta from 0.2.2 is **61,689 bytes** (`deltas/nR/…-Na…`).
 
 - **Termul 0.1.0**, 2026-12-05, the remote's fifth application
-  (`../termul`, commit `c67f411`, tag `v0.1.0`, **not pushed**: the GitHub
-  repository `digitalku/termul` is still to be made, though the homepage
-  already names it). A native SSH client for GNOME in Rust with GTK 4,
+  (`../termul`, commit `c67f411`, tag `v0.1.0`, pushed with branch `main`
+  to `github.com/digitalku/termul`, the homepage it names). A native SSH client for GNOME in Rust with GTK 4,
   libadwaita and VTE, running OpenSSH's own `ssh` in each tab. Listed with
   `apps/com.digitalku.termul.conf`, `site/icons/com.digitalku.termul.{svg,png}`
   (a full-bleed icon, so no `grid-icon` class) and a card on the landing
