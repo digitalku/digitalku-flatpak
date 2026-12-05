@@ -352,6 +352,17 @@ installation.
   `flatpak remote-info` said 0.2.0 after `flatpak update --appstream
   digitalku`.
 
+- **Termul 0.2.1**, 2026-12-06 (`../termul`, commit `1c55b22`, tag
+  `v0.2.1`, not pushed yet): when the server refuses the key and asks for a
+  password, the banner offers another key at once (ssh stopped with Ctrl+C,
+  then reconnected); "connection refused", no answer and unknown names get
+  a banner that says so. Published as stable
+  `f884a4a1893e9204cc064633b57721fef1c10b910f873bba4e2fcb61e6ace495` (app
+  commit `3b3e4a31…`), nothing deleted from the bucket; 1.2 MB to download,
+  2.6 MB installed. The delta from 0.2.0 is **90,997 bytes**
+  (`deltas/Oq/…-+I…`). `flatpak remote-info` said 0.2.1 after `flatpak
+  update --appstream digitalku`.
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:
