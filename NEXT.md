@@ -341,6 +341,17 @@ installation.
   known_hosts and keys under `~/.var/app/com.digitalku.termul`. PIV would
   need a PKCS#11 module added to the manifest.
 
+- **Termul 0.2.0**, 2026-12-05 (`../termul`, commit `b761b28`, tag
+  `v0.2.0`, not pushed yet): with no default key, connecting asks whether
+  to sign in with a password or a key and remembers the answer; terminal
+  color schemes with a preview; an optional select to copy and right-click
+  to paste (off by default). Published as stable
+  `3aa4dc7d405748d0c7d551ed0232ed6c587f45706f6835134a79014e7247809f` (app
+  commit `a8ca20fc…`), nothing deleted; 1.2 MB to download, 2.6 MB
+  installed. The delta from 0.1.0 is **113,761 bytes** (`deltas/Nh/…-Oq…`).
+  `flatpak remote-info` said 0.2.0 after `flatpak update --appstream
+  digitalku`.
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:
