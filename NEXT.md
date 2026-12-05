@@ -353,7 +353,7 @@ installation.
   digitalku`.
 
 - **Termul 0.2.1**, 2026-12-06 (`../termul`, commit `1c55b22`, tag
-  `v0.2.1`, not pushed yet): when the server refuses the key and asks for a
+  `v0.2.1`, pushed with branch `main`): when the server refuses the key and asks for a
   password, the banner offers another key at once (ssh stopped with Ctrl+C,
   then reconnected); "connection refused", no answer and unknown names get
   a banner that says so. Published as stable
