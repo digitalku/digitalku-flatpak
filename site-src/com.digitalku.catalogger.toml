@@ -1,0 +1,14 @@
+order = 60
+slug = "catalogger"
+card = "Keep a catalog of your disks and browse, search and tag their files, also when a disk is in a drawer."
+schema_category = "UtilitiesApplication"
+
+notes = [
+  "Catalogger is a file explorer: it reads the disks and folders you add, and copies, moves, renames and trashes files on them when you ask. A catalog is a folder you choose, and nothing leaves your computer.",
+]
+
+[why]
+"filesystems:host" = "Reads, catalogs and manages the files on any disk or folder you add, and keeps its catalog wherever you choose."
+"filesystems:host-os:ro" = "Lists the apps installed on your system for Open With, with their icons."
+"filesystems:host-etc:ro" = "Reads your system's default apps for Open With."
+"bus:org.freedesktop.Flatpak" = "Starts the app you pick in Open With outside the sandbox."

@@ -1,6 +1,6 @@
 # Where this stands
 
-Last worked on 2026-12-05. Read this, then README.md. A release follows
+Last worked on 2026-12-12. Read this, then README.md. A release follows
 RELEASING.md.
 
 ## Done
@@ -391,6 +391,27 @@ installation.
   every page, `sitemap.xml`, `robots.txt` and `og-default.png` answered 200
   with the right type after the upload. `/apps/roost` without the slash is
   a 404, as README §6 says.
+
+- **Catalogger 0.1.0**, 2026-12-12, the remote's sixth application
+  (`../../catalogger`, commit `f1a545d`, tag `v0.1.0`). A disk catalog and
+  file explorer for GNOME in Rust with GTK 4 and libadwaita; SQLite is
+  compiled in, and the GNOME 51 runtime's ffmpeg makes the video
+  thumbnails. Listed with `apps/com.digitalku.catalogger.conf`,
+  `site/icons/com.digitalku.catalogger.{svg,png}` and
+  `site-src/com.digitalku.catalogger.toml` (slug `catalogger`, order 60).
+  Published as stable
+  `7a53a657d816e2cf9d4d3196895dd0c9bd44413164349444115aedf8404bf82f` (app
+  commit `52096ad7…`); 139 files in the dry run, nothing deleted. 3.4 MB to
+  download, 7.3 MB installed. `flatpak remote-info digitalku
+  com.digitalku.catalogger` read it from the live remote, and its `.flatpakref`
+  and `/apps/catalogger/` answered 200.
+
+  Worth knowing for this app: it asks for `--filesystem=host` (a file
+  explorer for every disk, and SQLite needs its `-wal`/`-shm` beside the
+  catalog), UDisks2 on the system bus for disk UUIDs, and
+  `org.freedesktop.Flatpak` with `host-os:ro`/`host-etc:ro` for Open With.
+  The GPG priming line ran with `!` in the Claude app's message box this
+  time and printed OK, and `publish.sh` signed after it.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
