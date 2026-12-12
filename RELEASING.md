@@ -6,8 +6,11 @@ Software. Written so that the owner, or an assistant the owner asks, can follow
 it start to finish without anything else open. README.md explains *why* each
 script works the way it does; this file is only the order.
 
-The example is Roost going to 0.3.0. Its source is `../roost`, next to this
-repository.
+The example is Roost going to 0.3.0. Its source is `../../roost-electron`
+(`digitalku/roost-electron`, private), the Electron build. Since 2026-12-06
+every Roost release is made from there, and that repository takes fixes only.
+`../../roost`, the public repository, holds the Rust and GTK4 rewrite, which is
+not released from here until it reaches parity.
 
 ## Before anything
 
@@ -22,7 +25,7 @@ repository.
 
 ## 1. The version, in the application's repository
 
-In `../roost`:
+In `../../roost-electron`:
 
 1. Raise `"version"` in all eleven `package.json` files: the root,
    `apps/desktop/*`, `packages/*`. About reads the root's.
@@ -44,7 +47,7 @@ In `../roost`:
 
 ## 2. The build
 
-Still in `../roost`:
+Still in `../../roost-electron`:
 
 ```sh
 packaging/flatpak/build-release.sh
@@ -86,11 +89,20 @@ again.
 In this repository:
 
 ```sh
-scripts/publish.sh --subject "Roost 0.3.0" com.digitalku.roost ../roost/scratch/flatpak/repo
+scripts/publish.sh --subject "Roost 0.3.0" com.digitalku.roost ../../roost-electron/scratch/flatpak/repo
 ```
 
 This writes into `public/` only. Nothing has left the machine yet. It ends
 with `Published <commit> as app/com.digitalku.roost/x86_64/stable`.
+
+Then write the site again from what was just published, so the application's
+page shows the new version, its release notes and its sizes:
+
+```sh
+scripts/site.py
+```
+
+`upload.sh` refuses to run until this is done.
 
 ## 5. Upload
 
@@ -116,14 +128,19 @@ delta from the previous version, and NEXT.md wants the first one recorded.
 
 ## 7. Afterwards
 
-- In `../roost`: push the release commit and its tag,
-  `git push origin main v0.3.0`. The owner says when.
+- In `../../roost-electron`: push the release commit and its tag to its own
+  origin, `git push origin main v0.3.0`. The owner says when. The public
+  `roost` repository gets neither.
 - Here: record the release in `NEXT.md`, commit and push.
-- Roost's `docs/SESSION_LOG.md` gets the session, as its `CLAUDE.md` asks.
+- `roost-electron`'s `docs/SESSION_LOG.md` gets the session, as its
+  `CLAUDE.md` asks.
 
 ## A new application
 
 Before its first release, add `apps/<app-id>.conf` (title, comment,
 description, homepage and icon; copy `apps/com.digitalku.roost.conf`), its
-icon under `site/icons/`, and a card in `site/index.html`. The app id starts
-with `com.digitalku.`. Then the steps above, from 3, with its own build.
+icon under `site/icons/`, and `site-src/<app-id>.toml` (its slug, its place
+on the front page, notes and why it needs each permission; see
+`site-src/README.md`). The app id starts with `com.digitalku.`. Then the steps
+above, from 3, with its own build: `scripts/site.py` in step 4 gives it its
+page and its card once it is published.

@@ -1,0 +1,13 @@
+order = 10
+slug = "roost"
+card = "Organise, tag and find your visual assets. A local-first digital asset manager for images, video, documents and design files."
+schema_category = "DesignApplication"
+links = ["homepage"]
+
+[why]
+"filesystems:home" = "Reads and writes libraries and the files in them, in your home folder."
+"filesystems:/run/media" = "Opens libraries kept on USB drives and other removable disks."
+"shared:network" = "Shares a library with your phone or another computer on the same network, only when you ask it to."
+"sockets:pulseaudio" = "Plays the sound of videos."
+"bus:org.freedesktop.secrets" = "Keeps the key for a library on another computer in your keyring."
+"bus:org.freedesktop.FileManager1" = "Shows a file in your file manager."

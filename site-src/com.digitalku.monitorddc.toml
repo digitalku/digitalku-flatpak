@@ -1,0 +1,12 @@
+order = 40
+slug = "monitorddc"
+card = "Change the brightness and contrast of external monitors from your desktop, over DDC/CI."
+schema_category = "UtilitiesApplication"
+
+notes = [
+  "MonitorDDC needs the ddcutil package on your computer itself, outside Flatpak: it is what lets a program reach your monitors. On Ubuntu and Debian that is `sudo apt install ddcutil`, on Fedora `sudo dnf install ddcutil`. If it is missing, MonitorDDC shows the command for your distribution.",
+  "DDC/CI has to be switched on in the monitor's own menu. Most monitors have it on already; a laptop's built-in screen does not use it.",
+]
+
+[why]
+"devices:all" = "Talks to your monitors over the I2C buses of the graphics card (/dev/i2c-*)."

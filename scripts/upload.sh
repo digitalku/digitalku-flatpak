@@ -33,6 +33,10 @@ elif [ "${DKF_ALLOW_TEST_KEY-}" != 1 ]; then
   die "keys/digitalku.asc does not exist, so this tree can only be signed with a test key"
 fi
 
+# The site is written from public/ (scripts/site.py). Pages written before the
+# last publish would show the old version beside the new one.
+"$ROOT/scripts/site.py" --check >/dev/null
+
 dest=s3://$R2_BUCKET
 immutable='public, max-age=31536000, immutable'
 mutable='no-cache'

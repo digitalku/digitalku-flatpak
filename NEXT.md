@@ -144,9 +144,9 @@ RELEASING.md.
   installation reads 0.3.0 from the live remote, signature verified. The delta
   from 0.2.10 is **153,891 bytes**.
 
-- **The thirteenth release**, 2026-11-29: Roost 0.4.0 (`v0.4.0`, not pushed
-  yet): a window opens a library another Roost shares on the network
-  (ADR-0074), sharing works from this Flatpak at last (`--share=network`), and
+- **The thirteenth release**, 2026-11-29: Roost 0.4.0 (`v0.4.0`, pushed to
+  `roost-electron` on 2026-12-06, never to the public `roost`): a window
+  opens a library another Roost shares on the network (ADR-0074), sharing works from this Flatpak at last (`--share=network`), and
   the Flatpak talks to `org.freedesktop.secrets`, so the key a library on
   another computer gives is sealed by the keyring instead of the password
   being asked at every open. No new npm packages. Tried before publishing with
@@ -363,6 +363,32 @@ installation.
   (`deltas/Oq/…-+I…`). `flatpak remote-info` said 0.2.1 after `flatpak
   update --appstream digitalku`.
 
+- **Remotter 0.2.4**, 2026-12-09 (`v0.2.4`, commit `d3737da`, pushed with
+  branch `main`): Windows 7 / Server 2008 R2 without the TLS 1.2 update can
+  connect. FreeRDP 3.34 (in this Flatpak since 0.1.0) requires TLS 1.2 by
+  default; at TLS security level 0 Remotter now lowers the minimum to
+  TLS 1.0, and the error report shows the allowed TLS versions. Published as
+  stable `eaf3e56a7a178ed3da8648ae2652d5ccc91fb0e31c5f8b66eab56e6a92030497`
+  (app commit `a02579ec…`), nothing deleted from the bucket; 3.9 MB to
+  download, 9.5 MB installed. The delta from 0.2.3 is **20,653 bytes**
+  (`deltas/Na/…-6v…`). `flatpak remote-info` said 0.2.4 after `flatpak
+  update --appstream digitalku`.
+
+- **The site as Linux apps from Digitalku**, 2026-12-12: a page for each
+  application at `/apps/<slug>/` beside the front page, all written by
+  `scripts/site.py` from the published AppStream, commit sizes and metadata,
+  with `site-src/<app-id>.toml` for the rest (README §6). Search engines get
+  titles, descriptions, canonical addresses, Open Graph cards, schema.org
+  JSON-LD, `sitemap.xml` and `robots.txt`. `upload.sh` refuses a site older
+  than the last publish. A shared link shows the application's first
+  screenshot, or `og-default.png` (1200×630, drawn by `site.py`). The
+  remote's homepage is `https://www.digitalku.com` now (`remote.conf`,
+  `.flatpakrepo` written again). Roost's screenshots are copied into
+  `site/screenshots/com.digitalku.roost/`. Checked locally at desktop and
+  phone width, light and dark; `upload.sh --dry-run` lists only the new site
+  files. **Not uploaded yet, and the Cloudflare rule for `/apps/*/` is not
+  made yet** (Next, below).
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:
@@ -382,13 +408,21 @@ app's message box with `!`, it never works: there is no terminal there.
 The remote's name, address and branch are confirmed, and there is no
 collection id (README §2).
 
-1. **Roost's side.**
+1. **The per-application pages.** In this order:
+   - The owner adds the URL Rewrite Rule for `/apps/*/` in Cloudflare
+     (README §6).
+   - `scripts/upload.sh --dry-run`, then `scripts/upload.sh` once the owner
+     says so. Then `https://flatpak.digitalku.com/apps/roost/` must answer 200
+     with `text/html`.
+   - The owner adds `flatpak.digitalku.com` to Google Search Console (and Bing
+     Webmaster Tools) and submits `https://flatpak.digitalku.com/sitemap.xml`.
+2. **Roost's side.**
    - Amend ADR-0063 §10, which still says a bundle on GitHub Releases.
    - Decide whether Roost's release build passes `--default-branch=stable`, or
      keeps building `master` and lets `publish.sh` rename it as it does now.
    - Replace the install instructions on roost.digitalku.com and in Roost's
      README.
-2. **Note what Discover downloads** for the owner's update from 0.2.0 to
+3. **Note what Discover downloads** for the owner's update from 0.2.0 to
    0.2.1, beside the 68 KB the delta weighs in the repository.
 
 ## Leftovers safe to delete

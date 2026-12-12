@@ -59,11 +59,12 @@ https://flatpak.digitalku.com/com.digitalku.roost.flatpakref
 `publish.sh` itself does.
 
 Build the application with `flatpak-builder --repo=<dir>`. For Roost that is
-`packaging/flatpak/build-release.sh`, which builds a tagged release into
+`packaging/flatpak/build-release.sh` in `../../roost-electron`, where Roost is
+released from since 2026-12-06. It builds a tagged release into
 `scratch/flatpak/repo` and installs nothing. Then:
 
 ```sh
-scripts/publish.sh com.digitalku.roost ../roost/scratch/flatpak/repo
+scripts/publish.sh com.digitalku.roost ../../roost-electron/scratch/flatpak/repo
 ```
 
 `publish.sh` does the following:
@@ -145,7 +146,7 @@ After the key ([keys/README.md](keys/README.md)) and the bucket exist:
 ```sh
 rm -rf public                         # the test tree; it was never uploaded
 scripts/init.sh
-scripts/publish.sh com.digitalku.roost ../roost/scratch/flatpak/repo
+scripts/publish.sh com.digitalku.roost ../../roost-electron/scratch/flatpak/repo
 scripts/upload.sh
 flatpak install --user --from https://flatpak.digitalku.com/com.digitalku.roost.flatpakref
 ```
@@ -178,7 +179,7 @@ aws --endpoint-url $DKF_R2_ENDPOINT --region auto s3api put-bucket-policy \
   --bucket digitalku-flatpak --policy '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":"*","Action":"s3:GetObject","Resource":"arn:aws:s3:::digitalku-flatpak/*"}]}'
 
 scripts/init.sh
-scripts/publish.sh com.digitalku.roost ../roost/scratch/flatpak/repo
+scripts/publish.sh com.digitalku.roost ../../roost-electron/scratch/flatpak/repo
 scripts/upload.sh
 
 # A separate user installation, so the machine's own is untouched. It uses the
@@ -208,27 +209,74 @@ What the prototype has shown so far:
 
 ## 6. The site
 
-`site/index.html` is the page at `https://flatpak.digitalku.com/`. It is one
-file with no external requests, in light and dark, and it lists each
-application with an **Install** link to its `.flatpakref` and the same as a
-command. **A new application is added to it by hand**, beside its
-`apps/<app-id>.conf`.
+*Linux apps from Digitalku*: a front page at `https://flatpak.digitalku.com/`
+listing every application, and a page for each at `/apps/<slug>/` (what it is,
+screenshots, what it can reach, release notes, the install command). Every page
+is one file with no external requests, in light and dark.
+
+**The pages are written by `scripts/site.py`, never by hand.** It reads the
+repository in `public/`: the AppStream data each application's metainfo was
+composed into (name, summary, description, screenshots, categories, licence,
+releases), each commit's download and installed size, and each application's
+`metadata` (its permissions). `site-src/<app-id>.toml` adds what the repository
+cannot say: the slug, the order, the sentence on the front page, notes for
+before installing, and why each permission is asked for (`site-src/README.md`).
+So a page changes with the application's own metainfo, at its next release.
+
+It writes `site/index.html`, `site/apps/<slug>/index.html`, `site/sitemap.xml`
+and `site/robots.txt`. `scripts/site.py --check` writes nothing and fails if
+any of them differs from what it would write; `upload.sh` runs it first and
+refuses to upload a site written before the last publish.
+
+For search engines each page carries a title and description, a canonical
+address, Open Graph and Twitter cards, and schema.org JSON-LD: `WebSite`, `Organization` and an `ItemList`
+on the front page, `SoftwareApplication` and `BreadcrumbList` on an
+application's. `robots.txt` keeps crawlers out of `/repo/` and names the
+sitemap. The slug is the address search engines keep: never change it.
+
+The picture a link shows when shared is an application's first screenshot.
+The front page, and an application without screenshots, show
+`site/og-default.png` (1200×630): the logo and the site's name, with nothing
+that changes with the applications, so it serves any page. `site.py` draws it
+from an SVG through GdkPixbuf and librsvg (`python3-gi`,
+`gir1.2-gdkpixbuf-2.0`). The PNG keeps the SHA-256 of its SVG in a `tEXt`
+chunk, so it is drawn again only when that SVG changes, and `--check` compares
+that rather than pixels.
+
+R2 has no index document, so `/apps/<slug>/` needs a second URL Rewrite Rule
+beside *flatpak index* (§4): when `(http.host eq "flatpak.digitalku.com" and
+http.request.uri.path wildcard "/apps/*/")`, rewrite the path **dynamically** to
+`concat(http.request.uri.path, "index.html")`. The pages link with the trailing
+slash and name it as canonical; `/apps/roost` without it is a 404.
+
+A screenshot that an application's metainfo takes from another host is shown
+from `site/screenshots/<app-id>/<file name>` when that file exists. Roost's
+come from GitHub, so copies of `docs/screenshots/*.png` from `roost-electron`
+are there.
+
+To look at the site before uploading it,
+`python3 -m http.server --bind 127.0.0.1 --directory site 8765` and open
+`http://127.0.0.1:8765/`. The Install links answer 404 there: the
+`.flatpakref` files live in `public/`.
 
 | File | Used by |
 | --- | --- |
 | `digitalku.png` | `Icon=` in the `.flatpakrepo` (512×512, from digitalku.com's favicon) |
+| `og-default.png` | The picture for sharing a page without screenshots; written by `site.py` |
 | `favicon.ico` | The page; made from `digitalku.png` with ImageMagick |
 | `digitalku-logo.svg`, `digitalku-logo-dark.svg` | The page's header; the dark one is the same file with the navy `#05396b` turned to `#e6edf5` |
 | `icons/<app-id>.png` | `Icon=` in that application's `.flatpakref` (256×256) |
-| `icons/<app-id>.svg` | The page |
+| `icons/<app-id>.svg` | The pages |
+| `screenshots/<app-id>/` | The metainfo's screenshots (upload them before building) and the pages |
 
 Roost's icons are copies of `assets/brand/icon-256.png` and `roost-icon.svg`
 in the Roost repository. When the brand changes there, copy them again.
 
 An icon drawn on GNOME's 128px grid, like Shotter's, has a margin around its
-body and looks smaller on the page than Roost's, which fills its frame. Its
-`<img>` carries `class="grid-icon"`, which scales it up to match; the file
-stays a plain copy of the application's icon.
+body and looks smaller on the page than Roost's, which fills its frame.
+`grid_icon = true` in its `site-src/<app-id>.toml` gives its `<img>`
+`class="grid-icon"`, which scales it up to match; the file stays a plain copy
+of the application's icon.
 
 ## 7. Not done yet
 

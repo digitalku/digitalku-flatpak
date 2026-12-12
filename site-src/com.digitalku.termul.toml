@@ -1,0 +1,15 @@
+order = 50
+slug = "termul"
+card = "Connect to servers over SSH: paste an ssh command and go, with a keychain that works with YubiKeys, and snippets."
+schema_category = "UtilitiesApplication"
+
+notes = [
+  "Termul reads your `~/.ssh` but never writes to it. It keeps its own known hosts and keys under `~/.var/app/com.digitalku.termul`.",
+]
+
+[why]
+"shared:network" = "Connects to your servers over SSH."
+"sockets:ssh-auth" = "Uses the keys loaded in your SSH agent."
+"filesystems:~/.ssh:ro" = "Reads your SSH config and keys."
+"devices:all" = "Reaches YubiKey and other FIDO2 security keys (/dev/hidraw*)."
+"sockets:pcsc" = "Reaches smart cards."

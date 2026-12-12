@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<!-- Written by scripts/site.py from site-src/ and the published repository. Edit those, not this file. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roost for Linux · Organise, tag and find your visual assets</title>
+<meta name="description" content="Roost is a local-first digital asset manager for images, videos, documents and design files. It keeps them in a library on your own disk, and gives you…">
+<link rel="canonical" href="https://flatpak.digitalku.com/apps/roost/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#05396b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c141d" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Digitalku Linux apps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Roost for Linux · Organise, tag and find your visual assets">
+<meta property="og:description" content="Roost is a local-first digital asset manager for images, videos, documents and design files. It keeps them in a library on your own disk, and gives you…">
+<meta property="og:url" content="https://flatpak.digitalku.com/apps/roost/">
+<meta property="og:image" content="https://flatpak.digitalku.com/screenshots/com.digitalku.roost/library.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="A library, with the folders on the left and an asset&#x27;s details on the right">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roost for Linux · Organise, tag and find your visual assets">
+<meta name="twitter:description" content="Roost is a local-first digital asset manager for images, videos, documents and design files. It keeps them in a library on your own disk, and gives you…">
+<meta name="twitter:image" content="https://flatpak.digitalku.com/screenshots/com.digitalku.roost/library.png">
+<meta name="twitter:image:alt" content="A library, with the folders on the left and an asset&#x27;s details on the right">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/digitalku.png" type="image/png">
+<link rel="apple-touch-icon" href="/digitalku.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://flatpak.digitalku.com/apps/roost/#app",
+   "name": "Roost",
+   "description": "Roost is a local-first digital asset manager for images, videos, documents and design files. It keeps them in a library on your own disk, and gives you folders, tags, ratings, notes and a fast search over all of them.",
+   "url": "https://flatpak.digitalku.com/apps/roost/",
+   "applicationCategory": "DesignApplication",
+   "operatingSystem": "Linux",
+   "image": "https://flatpak.digitalku.com/icons/com.digitalku.roost.png",
+   "downloadUrl": "https://flatpak.digitalku.com/com.digitalku.roost.flatpakref",
+   "installUrl": "https://flatpak.digitalku.com/com.digitalku.roost.flatpakref",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://www.digitalku.com/#organization"
+   },
+   "author": {
+    "@id": "https://www.digitalku.com/#organization"
+   },
+   "softwareVersion": "0.4.0",
+   "dateModified": "2026-11-29",
+   "datePublished": "2026-11-25",
+   "fileSize": "398.0 MB",
+   "license": "https://spdx.org/licenses/MIT.html",
+   "screenshot": [
+    "https://flatpak.digitalku.com/screenshots/com.digitalku.roost/library.png",
+    "https://flatpak.digitalku.com/screenshots/com.digitalku.roost/masonry.png",
+    "https://flatpak.digitalku.com/screenshots/com.digitalku.roost/tags.png"
+   ],
+   "keywords": "assets, library, images, photos, tags, eagle",
+   "sameAs": "https://roost.digitalku.com"
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://www.digitalku.com/#organization",
+   "name": "Digitalku",
+   "url": "https://www.digitalku.com",
+   "logo": "https://flatpak.digitalku.com/digitalku.png"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Linux apps",
+     "item": "https://flatpak.digitalku.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Roost",
+     "item": "https://flatpak.digitalku.com/apps/roost/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+  :root {
+    --navy: #05396b; --teal: #379583;
+    --bg: #f6f8fa; --surface: #ffffff; --border: #dde3ea;
+    --text: #0f1d2b; --muted: #556372;
+    --accent: var(--navy); --accent-text: #ffffff;
+    --code-bg: #eef2f6; --link: #0b5a9e;
+    --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --font-mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c141d; --surface: #121d29; --border: #22303f;
+      --text: #e6edf5; --muted: #9aa8b7;
+      --accent: #379583; --accent-text: #ffffff;
+      --code-bg: #0a1018; --link: #6cc5bc;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font-ui); }
+  a { color: var(--link); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+         padding-top: 28px; padding-bottom: 8px; }
+  .top nav { font-size: 15px; }
+  .top nav a { color: var(--muted); text-decoration: none; margin-left: 18px; }
+  .top nav a:hover { color: var(--text); }
+  @media (max-width: 560px) {
+    .top { flex-wrap: wrap; padding-top: 20px; }
+    .top nav a { margin: 0 16px 0 0; }
+  }
+  .logo { display: block; height: 40px; width: auto; }
+  .logo-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .logo-light { display: none; }
+    .logo-dark { display: block; }
+  }
+
+  h1 { margin: 0 0 8px; font-size: clamp(30px, 5vw, 42px); line-height: 1.15; letter-spacing: -0.01em; }
+  h2 { font-size: 21px; margin: 0 0 12px; line-height: 1.3; }
+  h3 { font-size: 17px; margin: 0; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  code { font: 0.9em var(--font-mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  section { margin-top: 48px; }
+  .lede { margin: 0; color: var(--muted); font-size: 19px; max-width: 36em; }
+  .note { color: var(--muted); font-size: 15px; }
+  .intro { padding: 36px 0 8px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  .tile { display: flex; flex-direction: column; gap: 12px; }
+  .tile header { display: flex; gap: 14px; align-items: center; }
+  .tile header img { width: 56px; height: 56px; flex: none; }
+  .tile h3 { font-size: 19px; }
+  .tile h3 a { color: inherit; text-decoration: none; }
+  .tile h3 a::after { content: ""; position: absolute; inset: 0; }
+  .tile { position: relative; }
+  .tile .meta { color: var(--muted); font-size: 14px; }
+  .tile p { margin: 0; color: var(--muted); flex: 1; }
+  .tile .actions { position: relative; z-index: 1; }
+  .tile:hover { border-color: var(--teal); }
+
+  img.grid-icon { transform: scale(1.185); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .button { display: inline-block; padding: 9px 18px; border-radius: 8px; background: var(--accent);
+            color: var(--accent-text); font-weight: 600; text-decoration: none; }
+  .button:hover { filter: brightness(1.12); }
+  .button:focus-visible, .copy:focus-visible, a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+  .command { display: flex; align-items: stretch; margin: 14px 0 0; border: 1px solid var(--border);
+             border-radius: 8px; background: var(--code-bg); overflow: hidden; }
+  .command code { flex: 1; min-width: 0; padding: 10px 12px; background: none; border-radius: 0;
+                  font: 13.5px/1.5 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .copy { flex: none; border: 0; border-left: 1px solid var(--border); background: transparent;
+          color: var(--muted); font: 600 13px var(--font-ui); padding: 0 14px; cursor: pointer; }
+  .copy:hover { color: var(--text); }
+
+  .steps li { margin-bottom: 8px; }
+
+  .crumbs { font-size: 14px; color: var(--muted); margin: 24px 0 0; }
+  .crumbs a { color: var(--muted); }
+  .hero { margin-top: 12px; padding: 28px; border-radius: 18px; border: 1px solid var(--border);
+          background: var(--brand-light, var(--surface));
+          display: grid; grid-template-columns: 104px 1fr; gap: 8px 24px; align-items: center; }
+  @media (prefers-color-scheme: dark) { .hero { background: var(--brand-dark, var(--surface)); } }
+  .hero > img { width: 104px; height: 104px; }
+  .hero h1 { margin: 0 0 4px; }
+  .hero .lede { color: var(--text); opacity: 0.82; margin-bottom: 16px; }
+  .hero .wide { grid-column: 1 / -1; }
+  .hero .command { background: var(--surface); }
+  @media (max-width: 560px) {
+    .hero { grid-template-columns: 1fr; padding: 22px; }
+    .hero > img { width: 80px; height: 80px; }
+  }
+
+  .shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+           padding-bottom: 10px; margin: 0; }
+  .shots figure { margin: 0; flex: none; scroll-snap-align: start; max-width: 88%; }
+  .shots img { display: block; height: 340px; width: auto; max-width: 100%; object-fit: contain;
+               border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
+  .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; max-width: 46em; }
+  @media (max-width: 560px) { .shots img { height: 220px; } }
+
+  .cols { display: grid; grid-template-columns: 1fr 260px; gap: 40px; align-items: start; margin-top: 48px; }
+  .cols > div > section:first-child { margin-top: 0; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  aside { margin-top: 0; }
+  aside .card { padding: 18px; }
+  dl.facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 15px; }
+  dl.facts dt { color: var(--muted); }
+  dl.facts dd { margin: 0; overflow-wrap: anywhere; }
+  aside ul { list-style: none; padding: 0; margin: 14px 0 0; font-size: 15px; }
+
+  .perms { list-style: none; padding: 0; }
+  .perms li { padding: 10px 0; border-top: 1px solid var(--border); margin: 0; }
+  .perms li:first-child { border-top: 0; padding-top: 0; }
+  .perms span { display: block; color: var(--muted); font-size: 15px; }
+  details summary { cursor: pointer; color: var(--link); }
+  pre { background: var(--code-bg); border-radius: 8px; padding: 12px; overflow-x: auto;
+        font: 13px/1.5 var(--font-mono); }
+
+  .release h3 { font-size: 16px; }
+  .release h3 time { color: var(--muted); font-weight: 400; margin-left: 6px; }
+  .release + .release { margin-top: 18px; }
+  .older { margin-top: 18px; }
+  .older > summary { margin-bottom: 14px; }
+
+  footer { margin-top: 72px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--border);
+           color: var(--muted); font-size: 14px; }
+  footer p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a href="/" aria-label="Linux apps from Digitalku, home">
+    <img class="logo logo-light" src="/digitalku-logo.svg" alt="Digitalku" width="178" height="40">
+    <img class="logo logo-dark" src="/digitalku-logo-dark.svg" alt="" width="178" height="40">
+  </a>
+  <nav aria-label="Site">
+    <a href="/#apps">Apps</a>
+    <a href="/#how">How it works</a>
+    <a href="https://www.digitalku.com" target="_blank" rel="noopener">digitalku.com</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Linux apps</a> / Roost</nav>
+
+  <div class="hero" style="--brand-light: #ffe8d6; --brand-dark: #2b1a12">
+    <img src="/icons/com.digitalku.roost.svg" alt="" width="104" height="104">
+    <div>
+      <h1>Roost</h1>
+      <p class="lede">Organise, tag and find your visual assets</p>
+      <div class="actions">
+        <a class="button" href="/com.digitalku.roost.flatpakref">Install</a>
+        <a href="https://roost.digitalku.com">roost.digitalku.com</a>
+      </div>
+    </div>
+    <div class="wide">
+      <div class="command"><code>flatpak install https://flatpak.digitalku.com/com.digitalku.roost.flatpakref</code><button class="copy" type="button">Copy</button></div>
+    </div>
+  </div>
+
+  <section aria-labelledby="screenshots">
+    <h2 id="screenshots">Screenshots</h2>
+    <div class="shots">
+    <figure>
+      <a href="/screenshots/com.digitalku.roost/library.png"><img src="/screenshots/com.digitalku.roost/library.png" alt="A library, with the folders on the left and an asset&#x27;s details on the right" width="1920" height="1200"></a>
+      <figcaption>A library, with the folders on the left and an asset&#x27;s details on the right</figcaption>
+    </figure>
+    <figure>
+      <a href="/screenshots/com.digitalku.roost/masonry.png"><img src="/screenshots/com.digitalku.roost/masonry.png" alt="Every picture at its own proportions, with the details panel hidden" width="1920" height="1200" loading="lazy"></a>
+      <figcaption>Every picture at its own proportions, with the details panel hidden</figcaption>
+    </figure>
+    <figure>
+      <a href="/screenshots/com.digitalku.roost/tags.png"><img src="/screenshots/com.digitalku.roost/tags.png" alt="The tags page, with tags arranged in groups" width="1920" height="1200" loading="lazy"></a>
+      <figcaption>The tags page, with tags arranged in groups</figcaption>
+    </figure>
+    </div>
+  </section>
+
+  <div class="cols">
+    <div>
+    <section aria-labelledby="about">
+      <h2 id="about">About Roost</h2>
+      <p>Roost is a local-first digital asset manager for images, videos, documents and design files. It keeps them in a library on your own disk, and gives you folders, tags, ratings, notes and a fast search over all of them.</p>
+<ul><li>Thumbnails for photographs, RAW and HEIC, video, PDF, SVG and fonts</li><li>Folders and subfolders, tags in groups, ratings, notes and timed comments</li><li>Search across names, notes and comments, with filters by tag, rating and type</li><li>Files are edited in place by the applications that own them, and Roost notices the save</li><li>Imports an existing Eagle library, with its folders, tags and notes</li></ul>
+<p>The library is an open format: the files themselves, and a plain-text journal of everything written about them. Roost needs no account and connects to nothing on the internet. It listens on your own network only when you share a library with your phone.</p>
+    </section>
+    <section aria-labelledby="permissions">
+      <h2 id="permissions">What it can reach</h2>
+      <p class="note">Roost runs in Flatpak's sandbox and sees only what it is
+        given here.</p>
+      <ul class="perms">
+        <li><strong>Network</strong><span>Shares a library with your phone or another computer on the same network, only when you ask it to.</span></li>
+        <li><strong>Sound</strong><span>Plays the sound of videos.</span></li>
+        <li><strong>Your home folder</strong><span>Reads and writes libraries and the files in them, in your home folder.</span></li>
+        <li><strong>Removable drives</strong><span>Opens libraries kept on USB drives and other removable disks.</span></li>
+        <li><strong>Your keyring</strong><span>Keeps the key for a library on another computer in your keyring.</span></li>
+        <li><strong>Your file manager</strong><span>Shows a file in your file manager.</span></li>
+      </ul>
+      <details>
+        <summary>As Flatpak lists them</summary>
+        <pre>[Context]
+shared=ipc;network;
+sockets=fallback-x11;pulseaudio;wayland;
+devices=dri;
+filesystems=home;/run/media;
+[Session Bus Policy]
+org.freedesktop.secrets=talk
+org.freedesktop.FileManager1=talk</pre>
+      </details>
+    </section>
+    <section aria-labelledby="new">
+      <h2 id="new">What's new</h2>
+      <div class="release">
+        <h3>Roost 0.4.0 <time datetime="2026-11-29">29 November 2026</time></h3>
+        <p>A library can be opened from another computer on the same network.</p>
+<ul><li>Share on this network… in the ☰ menu now works in this Flatpak, for a phone with Roost Remote and for another computer.</li><li>On the other computer, Connect to a Roost on this network… on the start screen asks for the address and the library&#x27;s password, and the library then opens as if it were there: pictures, video, tags, ratings, notes, folders and the view, written to the library itself.</li><li>Copy file, Copy image, dragging out and Export download the file first. Importing into a library on another computer, and opening its files in other applications, are not possible yet.</li><li>The password is asked once; the system&#x27;s keyring then remembers this computer.</li><li>Both computers need the same version of Roost.</li></ul>
+      </div>
+      <details class="older">
+        <summary>Earlier releases</summary>
+        <div class="release">
+        <h3>Roost 0.3.0 <time datetime="2026-11-27">27 November 2026</time></h3>
+        <p>A library can have a password.</p>
+<ul><li>Set password… in the ☰ menu asks for it every time the library is opened, here and from the command line. It keeps others out of Roost; it does not encrypt the files.</li><li>A library with a password can no longer be opened by Roost 0.2 or older. Libraries without one are unchanged.</li><li>Share on this network…, for opening a library from a phone, is new in the ☰ menu, but this Flatpak cannot use the network yet, and the dialog says so.</li></ul>
+      </div><div class="release">
+        <h3>Roost 0.2.10 <time datetime="2026-11-25">25 November 2026</time></h3>
+        <p>The frame a video is showing can be copied as a picture.</p>
+<ul><li>Right-click a video open in the preview and choose Copy this frame: the frame on screen goes to the clipboard at the video&#x27;s full size, ready to paste into an image editor or a chat.</li></ul>
+      </div><div class="release">
+        <h3>Roost 0.2.9 <time datetime="2026-11-25">25 November 2026</time></h3>
+        <p>A file edited in another application now shows its new contents in the preview straight away.</p>
+<ul><li>Before, a picture flipped or retouched elsewhere and saved kept its old look in the preview, and in the inspector, until Roost was restarted.</li><li>The same holds for HEIC, RAW and TIFF photographs and for the pages of a PDF.</li></ul>
+      </div>
+      </details>
+    </section>
+    </div>
+    <aside class="card" aria-label="Details">
+      <dl class="facts">
+        <dt>Version</dt><dd>0.4.0</dd>
+        <dt>Updated</dt><dd>29 November 2026</dd>
+        <dt>Download</dt><dd>152.3 MB</dd>
+        <dt>Installed</dt><dd>398.0 MB</dd>
+        <dt>Category</dt><dd>Graphics</dd>
+        <dt>Licence</dt><dd>MIT</dd>
+        <dt>Runtime</dt><dd>org.freedesktop.Platform 26.08</dd>
+        <dt>App ID</dt><dd>com.digitalku.roost</dd>
+      </dl>
+      <ul>
+        <li><a href="https://roost.digitalku.com">Homepage</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <section aria-labelledby="more">
+    <h2 id="more">More Linux apps from Digitalku</h2>
+    <div class="grid">
+    <article class="card tile">
+      <header>
+        <img class="grid-icon" src="/icons/com.digitalku.shotter.svg" alt="" width="56" height="56">
+        <div>
+          <h3><a href="/apps/shotter/">Shotter</a></h3>
+          <div class="meta">Graphics · version 0.3.0</div>
+        </div>
+      </header>
+      <p>Take screenshots and screen recordings on GNOME, then mark them up or trim them.</p>
+      <div class="actions">
+        <a class="button" href="/com.digitalku.shotter.flatpakref">Install</a>
+        <a href="/apps/shotter/" aria-label="More about Shotter">Details</a>
+      </div>
+    </article>
+    <article class="card tile">
+      <header>
+        <img class="grid-icon" src="/icons/com.digitalku.remotter.svg" alt="" width="56" height="56">
+        <div>
+          <h3><a href="/apps/remotter/">Remotter</a></h3>
+          <div class="meta">Network · version 0.2.4</div>
+        </div>
+      </header>
+      <p>Connect to customers&#x27; servers over RDP and VNC, found automatically, with the whole error report when a connection fails.</p>
+      <div class="actions">
+        <a class="button" href="/com.digitalku.remotter.flatpakref">Install</a>
+        <a href="/apps/remotter/" aria-label="More about Remotter">Details</a>
+      </div>
+    </article>
+    <article class="card tile">
+      <header>
+        <img src="/icons/com.digitalku.monitorddc.svg" alt="" width="56" height="56">
+        <div>
+          <h3><a href="/apps/monitorddc/">MonitorDDC</a></h3>
+          <div class="meta">Utilities · version 1.6.0</div>
+        </div>
+      </header>
+      <p>Change the brightness and contrast of external monitors from your desktop, over DDC/CI.</p>
+      <div class="actions">
+        <a class="button" href="/com.digitalku.monitorddc.flatpakref">Install</a>
+        <a href="/apps/monitorddc/" aria-label="More about MonitorDDC">Details</a>
+      </div>
+    </article>
+    <article class="card tile">
+      <header>
+        <img src="/icons/com.digitalku.termul.svg" alt="" width="56" height="56">
+        <div>
+          <h3><a href="/apps/termul/">Termul</a></h3>
+          <div class="meta">Network · version 0.2.1</div>
+        </div>
+      </header>
+      <p>Connect to servers over SSH: paste an ssh command and go, with a keychain that works with YubiKeys, and snippets.</p>
+      <div class="actions">
+        <a class="button" href="/com.digitalku.termul.flatpakref">Install</a>
+        <a href="/apps/termul/" aria-label="More about Termul">Details</a>
+      </div>
+    </article>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Linux apps from Digitalku, published as a signed Flatpak repository named
+    <code>digitalku</code> at flatpak.digitalku.com.</p>
+  <p>© Digitalku · <a href="https://www.digitalku.com" target="_blank" rel="noopener">digitalku.com</a> ·
+    <a href="https://flatpak.org/setup/" target="_blank" rel="noopener">Setting up Flatpak</a></p>
+</footer>
+
+<script>
+  for (const button of document.querySelectorAll(".copy")) {
+    button.addEventListener("click", async () => {
+      const text = button.previousElementSibling.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = "Copied";
+      } catch {
+        button.textContent = "Select it";
+      }
+      setTimeout(() => { button.textContent = "Copy"; }, 1600);
+    });
+  }
+</script>
+</body>
+</html>

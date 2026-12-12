@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<!-- Written by scripts/site.py from site-src/ and the published repository. Edit those, not this file. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MonitorDDC for Linux | Digitalku</title>
+<meta name="description" content="MonitorDDC for Linux: A simple GTK application to control brightness and contrast of external monitors over DDC/CI. Install it on Linux with Flatpak.">
+<link rel="canonical" href="https://flatpak.digitalku.com/apps/monitorddc/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#05396b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c141d" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Digitalku Linux apps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="MonitorDDC for Linux | Digitalku">
+<meta property="og:description" content="MonitorDDC for Linux: A simple GTK application to control brightness and contrast of external monitors over DDC/CI. Install it on Linux with Flatpak.">
+<meta property="og:url" content="https://flatpak.digitalku.com/apps/monitorddc/">
+<meta property="og:image" content="https://flatpak.digitalku.com/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Linux apps from Digitalku">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MonitorDDC for Linux | Digitalku">
+<meta name="twitter:description" content="MonitorDDC for Linux: A simple GTK application to control brightness and contrast of external monitors over DDC/CI. Install it on Linux with Flatpak.">
+<meta name="twitter:image" content="https://flatpak.digitalku.com/og-default.png">
+<meta name="twitter:image:alt" content="Linux apps from Digitalku">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/digitalku.png" type="image/png">
+<link rel="apple-touch-icon" href="/digitalku.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://flatpak.digitalku.com/apps/monitorddc/#app",
+   "name": "MonitorDDC",
+   "description": "A simple GTK application to control brightness and contrast of external monitors over DDC/CI",
+   "url": "https://flatpak.digitalku.com/apps/monitorddc/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Linux",
+   "image": "https://flatpak.digitalku.com/icons/com.digitalku.monitorddc.png",
+   "downloadUrl": "https://flatpak.digitalku.com/com.digitalku.monitorddc.flatpakref",
+   "installUrl": "https://flatpak.digitalku.com/com.digitalku.monitorddc.flatpakref",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://www.digitalku.com/#organization"
+   },
+   "author": {
+    "@id": "https://www.digitalku.com/#organization"
+   },
+   "softwareVersion": "1.6.0",
+   "dateModified": "2026-12-03",
+   "datePublished": "2026-02-16",
+   "fileSize": "1.6 MB",
+   "license": "https://spdx.org/licenses/GPL-3.0-only.html",
+   "keywords": "Brightness, Contrast, Display, Monitor, Screen, DDC",
+   "sameAs": "https://github.com/digitalku/monitorddc"
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://www.digitalku.com/#organization",
+   "name": "Digitalku",
+   "url": "https://www.digitalku.com",
+   "logo": "https://flatpak.digitalku.com/digitalku.png"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Linux apps",
+     "item": "https://flatpak.digitalku.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "MonitorDDC",
+     "item": "https://flatpak.digitalku.com/apps/monitorddc/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+  :root {
+    --navy: #05396b; --teal: #379583;
+    --bg: #f6f8fa; --surface: #ffffff; --border: #dde3ea;
+    --text: #0f1d2b; --muted: #556372;
+    --accent: var(--navy); --accent-text: #ffffff;
+    --code-bg: #eef2f6; --link: #0b5a9e;
+    --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --font-mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c141d; --surface: #121d29; --border: #22303f;
+      --text: #e6edf5; --muted: #9aa8b7;
+      --accent: #379583; --accent-text: #ffffff;
+      --code-bg: #0a1018; --link: #6cc5bc;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font-ui); }
+  a { color: var(--link); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+         padding-top: 28px; padding-bottom: 8px; }
+  .top nav { font-size: 15px; }
+  .top nav a { color: var(--muted); text-decoration: none; margin-left: 18px; }
+  .top nav a:hover { color: var(--text); }
+  @media (max-width: 560px) {
+    .top { flex-wrap: wrap; padding-top: 20px; }
+    .top nav a { margin: 0 16px 0 0; }
+  }
+  .logo { display: block; height: 40px; width: auto; }
+  .logo-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .logo-light { display: none; }
+    .logo-dark { display: block; }
+  }
+
+  h1 { margin: 0 0 8px; font-size: clamp(30px, 5vw, 42px); line-height: 1.15; letter-spacing: -0.01em; }
+  h2 { font-size: 21px; margin: 0 0 12px; line-height: 1.3; }
+  h3 { font-size: 17px; margin: 0; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  code { font: 0.9em var(--font-mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  section { margin-top: 48px; }
+  .lede { margin: 0; color: var(--muted); font-size: 19px; max-width: 36em; }
+  .note { color: var(--muted); font-size: 15px; }
+  .intro { padding: 36px 0 8px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  .tile { display: flex; flex-direction: column; gap: 12px; }
+  .tile header { display: flex; gap: 14px; align-items: center; }
+  .tile header img { width: 56px; height: 56px; flex: none; }
+  .tile h3 { font-size: 19px; }
+  .tile h3 a { color: inherit; text-decoration: none; }
+  .tile h3 a::after { content: ""; position: absolute; inset: 0; }
+  .tile { position: relative; }
+  .tile .meta { color: var(--muted); font-size: 14px; }
+  .tile p { margin: 0; color: var(--muted); flex: 1; }
+  .tile .actions { position: relative; z-index: 1; }
+  .tile:hover { border-color: var(--teal); }
+
+  img.grid-icon { transform: scale(1.185); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .button { display: inline-block; padding: 9px 18px; border-radius: 8px; background: var(--accent);
+            color: var(--accent-text); font-weight: 600; text-decoration: none; }
+  .button:hover { filter: brightness(1.12); }
+  .button:focus-visible, .copy:focus-visible, a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+  .command { display: flex; align-items: stretch; margin: 14px 0 0; border: 1px solid var(--border);
+             border-radius: 8px; background: var(--code-bg); overflow: hidden; }
+  .command code { flex: 1; min-width: 0; padding: 10px 12px; background: none; border-radius: 0;
+                  font: 13.5px/1.5 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .copy { flex: none; border: 0; border-left: 1px solid var(--border); background: transparent;
+          color: var(--muted); font: 600 13px var(--font-ui); padding: 0 14px; cursor: pointer; }
+  .copy:hover { color: var(--text); }
+
+  .steps li { margin-bottom: 8px; }
+
+  .crumbs { font-size: 14px; color: var(--muted); margin: 24px 0 0; }
+  .crumbs a { color: var(--muted); }
+  .hero { margin-top: 12px; padding: 28px; border-radius: 18px; border: 1px solid var(--border);
+          background: var(--brand-light, var(--surface));
+          display: grid; grid-template-columns: 104px 1fr; gap: 8px 24px; align-items: center; }
+  @media (prefers-color-scheme: dark) { .hero { background: var(--brand-dark, var(--surface)); } }
+  .hero > img { width: 104px; height: 104px; }
+  .hero h1 { margin: 0 0 4px; }
+  .hero .lede { color: var(--text); opacity: 0.82; margin-bottom: 16px; }
+  .hero .wide { grid-column: 1 / -1; }
+  .hero .command { background: var(--surface); }
+  @media (max-width: 560px) {
+    .hero { grid-template-columns: 1fr; padding: 22px; }
+    .hero > img { width: 80px; height: 80px; }
+  }
+
+  .shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+           padding-bottom: 10px; margin: 0; }
+  .shots figure { margin: 0; flex: none; scroll-snap-align: start; max-width: 88%; }
+  .shots img { display: block; height: 340px; width: auto; max-width: 100%; object-fit: contain;
+               border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
+  .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; max-width: 46em; }
+  @media (max-width: 560px) { .shots img { height: 220px; } }
+
+  .cols { display: grid; grid-template-columns: 1fr 260px; gap: 40px; align-items: start; margin-top: 48px; }
+  .cols > div > section:first-child { margin-top: 0; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  aside { margin-top: 0; }
+  aside .card { padding: 18px; }
+  dl.facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 15px; }
+  dl.facts dt { color: var(--muted); }
+  dl.facts dd { margin: 0; overflow-wrap: anywhere; }
+  aside ul { list-style: none; padding: 0; margin: 14px 0 0; font-size: 15px; }
+
+  .perms { list-style: none; padding: 0; }
+  .perms li { padding: 10px 0; border-top: 1px solid var(--border); margin: 0; }
+  .perms li:first-child { border-top: 0; padding-top: 0; }
+  .perms span { display: block; color: var(--muted); font-size: 15px; }
+  details summary { cursor: pointer; color: var(--link); }
+  pre { background: var(--code-bg); border-radius: 8px; padding: 12px; overflow-x: auto;
+        font: 13px/1.5 var(--font-mono); }
+
+  .release h3 { font-size: 16px; }
+  .release h3 time { color: var(--muted); font-weight: 400; margin-left: 6px; }
+  .release + .release { margin-top: 18px; }
+  .older { margin-top: 18px; }
+  .older > summary { margin-bottom: 14px; }
+
+  footer { margin-top: 72px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--border);
+           color: var(--muted); font-size: 14px; }
+  footer p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a href="/" aria-label="Linux apps from Digitalku, home">
+    <img class="logo logo-light" src="/digitalku-logo.svg" alt="Digitalku" width="178" height="40">
+    <img class="logo logo-dark" src="/digitalku-logo-dark.svg" alt="" width="178" height="40">
+  </a>
+  <nav aria-label="Site">
+    <a href="/#apps">Apps</a>
+    <a href="/#how">How it works</a>
+    <a href="https://www.digitalku.com" target="_blank" rel="noopener">digitalku.com</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Linux apps</a> / MonitorDDC</nav>
+
+  <div class="hero" style="--brand-light: #2DD4BF; --brand-dark: #0F172A">
+    <img src="/icons/com.digitalku.monitorddc.svg" alt="" width="104" height="104">
+    <div>
+      <h1>MonitorDDC</h1>
+      <p class="lede">Control brightness and contrast of external monitors</p>
+      <div class="actions">
+        <a class="button" href="/com.digitalku.monitorddc.flatpakref">Install</a>
+        <a href="https://github.com/digitalku/monitorddc">github.com/digitalku/monitorddc</a>
+      </div>
+    </div>
+    <div class="wide">
+      <div class="command"><code>flatpak install https://flatpak.digitalku.com/com.digitalku.monitorddc.flatpakref</code><button class="copy" type="button">Copy</button></div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div>
+    <section aria-labelledby="about">
+      <h2 id="about">About MonitorDDC</h2>
+      <p>A simple GTK application to control brightness and contrast of external monitors over DDC/CI</p>
+<p>Each connected monitor gets a brightness slider, and a contrast slider when it supports one. The brightness of all monitors can be kept in sync.</p>
+<p>MonitorDDC needs the ddcutil package installed on your computer. If it is missing, MonitorDDC shows how to install it.</p>
+    </section>
+    <section aria-labelledby="before">
+      <h2 id="before">Before you install</h2>
+      <p>MonitorDDC needs the ddcutil package on your computer itself, outside Flatpak: it is what lets a program reach your monitors. On Ubuntu and Debian that is <code>sudo apt install ddcutil</code>, on Fedora <code>sudo dnf install ddcutil</code>. If it is missing, MonitorDDC shows the command for your distribution.</p>
+      <p>DDC/CI has to be switched on in the monitor&#x27;s own menu. Most monitors have it on already; a laptop&#x27;s built-in screen does not use it.</p>
+    </section>
+    <section aria-labelledby="permissions">
+      <h2 id="permissions">What it can reach</h2>
+      <p class="note">MonitorDDC runs in Flatpak's sandbox and sees only what it is
+        given here.</p>
+      <ul class="perms">
+        <li><strong>All devices</strong><span>Talks to your monitors over the I2C buses of the graphics card (/dev/i2c-*).</span></li>
+      </ul>
+      <details>
+        <summary>As Flatpak lists them</summary>
+        <pre>[Context]
+shared=ipc;
+sockets=fallback-x11;wayland;
+devices=all;</pre>
+      </details>
+    </section>
+    <section aria-labelledby="new">
+      <h2 id="new">What's new</h2>
+      <div class="release">
+        <h3>MonitorDDC 1.6.0 <time datetime="2026-12-03">3 December 2026</time></h3>
+        <ul><li>Renamed to MonitorDDC, with a new app icon</li><li>Show a setup screen that installs ddcutil when it is missing, instead of failing to start</li><li>Remove built-in (laptop) display brightness control; MonitorDDC now focuses on external DDC/CI monitors</li></ul>
+      </div>
+      <details class="older">
+        <summary>Earlier releases</summary>
+        <div class="release">
+        <h3>MonitorDDC 1.5.1 <time datetime="2026-08-09">9 August 2026</time></h3>
+        <ul><li>Fix brightness slider arrow not appearing in GNOME Quick Settings until the panel was opened after login</li><li>Keep brightness sliders visible in GNOME Quick Settings with last known values when Luminance exits</li><li>Fix startup race condition where the D-Bus service could fail to register on first launch</li><li>Fix errors when launching the app while it is already running as a background service</li><li>CLI commands now route through the running background service to keep state in sync</li></ul>
+      </div><div class="release">
+        <h3>MonitorDDC 1.5.0 <time datetime="2026-06-20">20 June 2026</time></h3>
+        <ul><li>Add contrast control for monitors that support it, with sliders in the main UI</li><li>Add option to hide contrast sliders from the settings menu</li><li>Add contrast control via CLI with --get-contrast, --set-contrast, --increase-contrast, and --decrease-contrast options</li><li>Add SetContrast D-Bus method and ShowContrastOSD signal for controlling contrast from external tools and scripts</li><li>Add DDC monitor brightness sliders to the GNOME Quick Settings panel</li><li>Fix incorrect error messages when CLI arguments are provided in certain orders</li></ul>
+      </div><div class="release">
+        <h3>MonitorDDC 1.4.6 <time datetime="2026-02-16">16 February 2026</time></h3>
+        <p>Bug fixes and stability improvements</p>
+      </div>
+      </details>
+    </section>
+    </div>
+    <aside class="card" aria-label="Details">
+      <dl class="facts">
+        <dt>Version</dt><dd>1.6.0</dd>
+        <dt>Updated</dt><dd>3 December 2026</dd>
+        <dt>Download</dt><dd>697.6 kB</dd>
+        <dt>Installed</dt><dd>1.6 MB</dd>
+        <dt>Category</dt><dd>Utilities</dd>
+        <dt>Licence</dt><dd>GPL-3.0-only</dd>
+        <dt>Runtime</dt><dd>org.gnome.Platform 51</dd>
+        <dt>App ID</dt><dd>com.digitalku.monitorddc</dd>
+      </dl>
+      <ul>
+        <li><a href="https://github.com/digitalku/monitorddc">Homepage</a></li>
+        <li><a href="https://github.com/digitalku/monitorddc">Source code</a></li>
+        <li><a href="https://github.com/digitalku/monitorddc/issues">Report a problem</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <section aria-labelledby="more">
+    <h2 id="more">More Linux apps from Digitalku</h2>
+    <div class="grid">
+    <article class="card tile">
+      <header>
+        <img src="/icons/com.digitalku.roost.svg" alt="" width="56" height="56">
+        <div>
+          <h3><a href="/apps/roost/">Roost</a></h3>
+          <div class="meta">Graphics · version 0.4.0</div>
+        </div>
+      </header>
+      <p>Organise, tag and find your visual assets. A local-first digital asset manager for images, video, documents and design files.</p>
+      <div class="actions">
+        <a class="button" href="/com.digitalku.roost.flatpakref">Install</a>
+        <a href="/apps/roost/" aria-label="More about Roost">Details</a>
+      </div>
+    </article>
+    <article class="card tile">
+      <header>
+        <img class="grid-icon" src="/icons/com.digitalku.shotter.svg" alt="" width="56" height="56">
+        <div>
+          <h3><a href="/apps/shotter/">Shotter</a></h3>
+          <div class="meta">Graphics · version 0.3.0</div>
+        </div>
+      </header>
+      <p>Take screenshots and screen recordings on GNOME, then mark them up or trim them.</p>
+      <div class="actions">
+        <a class="button" href="/com.digitalku.shotter.flatpakref">Install</a>
+        <a href="/apps/shotter/" aria-label="More about Shotter">Details</a>
+      </div>
+    </article>
+    <article class="card tile">
+      <header>
+        <img class="grid-icon" src="/icons/com.digitalku.remotter.svg" alt="" width="56" height="56">
+        <div>
+          <h3><a href="/apps/remotter/">Remotter</a></h3>
+          <div class="meta">Network · version 0.2.4</div>
+        </div>
+      </header>
+      <p>Connect to customers&#x27; servers over RDP and VNC, found automatically, with the whole error report when a connection fails.</p>
+      <div class="actions">
+        <a class="button" href="/com.digitalku.remotter.flatpakref">Install</a>
+        <a href="/apps/remotter/" aria-label="More about Remotter">Details</a>
+      </div>
+    </article>
+    <article class="card tile">
+      <header>
+        <img src="/icons/com.digitalku.termul.svg" alt="" width="56" height="56">
+        <div>
+          <h3><a href="/apps/termul/">Termul</a></h3>
+          <div class="meta">Network · version 0.2.1</div>
+        </div>
+      </header>
+      <p>Connect to servers over SSH: paste an ssh command and go, with a keychain that works with YubiKeys, and snippets.</p>
+      <div class="actions">
+        <a class="button" href="/com.digitalku.termul.flatpakref">Install</a>
+        <a href="/apps/termul/" aria-label="More about Termul">Details</a>
+      </div>
+    </article>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Linux apps from Digitalku, published as a signed Flatpak repository named
+    <code>digitalku</code> at flatpak.digitalku.com.</p>
+  <p>© Digitalku · <a href="https://www.digitalku.com" target="_blank" rel="noopener">digitalku.com</a> ·
+    <a href="https://flatpak.org/setup/" target="_blank" rel="noopener">Setting up Flatpak</a></p>
+</footer>
+
+<script>
+  for (const button of document.querySelectorAll(".copy")) {
+    button.addEventListener("click", async () => {
+      const text = button.previousElementSibling.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = "Copied";
+      } catch {
+        button.textContent = "Select it";
+      }
+      setTimeout(() => { button.textContent = "Copy"; }, 1600);
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Written by scripts/site.py.
+User-agent: *
+Disallow: /repo/
+
+Sitemap: https://flatpak.digitalku.com/sitemap.xml

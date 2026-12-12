@@ -1,0 +1,11 @@
+order = 30
+slug = "remotter"
+card = "Connect to customers' servers over RDP and VNC, found automatically, with the whole error report when a connection fails."
+grid_icon = true
+schema_category = "UtilitiesApplication"
+
+[why]
+"shared:network" = "Connects to remote desktops over RDP and VNC."
+"bus:org.freedesktop.secrets" = "Keeps saved passwords in your keyring."
+"bus:org.kde.StatusNotifierWatcher" = "Shows its icon in the top bar."
+"sockets:pulseaudio" = "Plays the remote computer's sound."
