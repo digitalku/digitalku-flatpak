@@ -386,8 +386,11 @@ installation.
   `.flatpakrepo` written again). Roost's screenshots are copied into
   `site/screenshots/com.digitalku.roost/`. Checked locally at desktop and
   phone width, light and dark; `upload.sh --dry-run` lists only the new site
-  files. **Not uploaded yet, and the Cloudflare rule for `/apps/*/` is not
-  made yet** (Next, below).
+  files. Live since 2026-12-12: the URL Rewrite Rule *digitalku flatpak app
+  pages* (third, after *digitalku repo index*) serves `/apps/<slug>/`, and
+  every page, `sitemap.xml`, `robots.txt` and `og-default.png` answered 200
+  with the right type after the upload. `/apps/roost` without the slash is
+  a 404, as README §6 says.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
@@ -408,12 +411,7 @@ app's message box with `!`, it never works: there is no terminal there.
 The remote's name, address and branch are confirmed, and there is no
 collection id (README §2).
 
-1. **The per-application pages.** In this order:
-   - The owner adds the URL Rewrite Rule for `/apps/*/` in Cloudflare
-     (README §6).
-   - `scripts/upload.sh --dry-run`, then `scripts/upload.sh` once the owner
-     says so. Then `https://flatpak.digitalku.com/apps/roost/` must answer 200
-     with `text/html`.
+1. **The per-application pages.**
    - The owner adds `flatpak.digitalku.com` to Google Search Console (and Bing
      Webmaster Tools) and submits `https://flatpak.digitalku.com/sitemap.xml`.
 2. **Roost's side.**
