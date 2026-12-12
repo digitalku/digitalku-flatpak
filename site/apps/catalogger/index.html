@@ -16,15 +16,15 @@
 <meta property="og:title" content="Catalogger for Linux | Digitalku">
 <meta property="og:description" content="Catalogger keeps a catalog of your disks: every file and folder, with thumbnails of pictures and videos. Browse and search it at any time, also when the disk…">
 <meta property="og:url" content="https://flatpak.digitalku.com/apps/catalogger/">
-<meta property="og:image" content="https://flatpak.digitalku.com/og-default.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Linux apps from Digitalku">
+<meta property="og:image" content="https://flatpak.digitalku.com/screenshots/com.digitalku.catalogger/library.png">
+<meta property="og:image:width" content="1100">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="A disk in the catalog, with tags on each file and the details of the selected one">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Catalogger for Linux | Digitalku">
 <meta name="twitter:description" content="Catalogger keeps a catalog of your disks: every file and folder, with thumbnails of pictures and videos. Browse and search it at any time, also when the disk…">
-<meta name="twitter:image" content="https://flatpak.digitalku.com/og-default.png">
-<meta name="twitter:image:alt" content="Linux apps from Digitalku">
+<meta name="twitter:image" content="https://flatpak.digitalku.com/screenshots/com.digitalku.catalogger/library.png">
+<meta name="twitter:image:alt" content="A disk in the catalog, with tags on each file and the details of the selected one">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/digitalku.png" type="image/png">
 <link rel="apple-touch-icon" href="/digitalku.png">
@@ -54,11 +54,17 @@
    "author": {
     "@id": "https://www.digitalku.com/#organization"
    },
-   "softwareVersion": "0.1.0",
+   "softwareVersion": "0.1.1",
    "dateModified": "2026-12-12",
    "datePublished": "2026-12-12",
    "fileSize": "7.3 MB",
    "license": "https://spdx.org/licenses/MIT.html",
+   "screenshot": [
+    "https://flatpak.digitalku.com/screenshots/com.digitalku.catalogger/library.png",
+    "https://flatpak.digitalku.com/screenshots/com.digitalku.catalogger/search.png",
+    "https://flatpak.digitalku.com/screenshots/com.digitalku.catalogger/tags.png",
+    "https://flatpak.digitalku.com/screenshots/com.digitalku.catalogger/identical.png"
+   ],
    "keywords": "catalog, disk, drive, index, search, thumbnail, offline, files, explorer, backup",
    "sameAs": "https://github.com/digitalku/catalogger"
   },
@@ -259,6 +265,28 @@
     </div>
   </div>
 
+  <section aria-labelledby="screenshots">
+    <h2 id="screenshots">Screenshots</h2>
+    <div class="shots">
+    <figure>
+      <a href="/screenshots/com.digitalku.catalogger/library.png"><img src="/screenshots/com.digitalku.catalogger/library.png" alt="A disk in the catalog, with tags on each file and the details of the selected one" width="1100" height="720"></a>
+      <figcaption>A disk in the catalog, with tags on each file and the details of the selected one</figcaption>
+    </figure>
+    <figure>
+      <a href="/screenshots/com.digitalku.catalogger/search.png"><img src="/screenshots/com.digitalku.catalogger/search.png" alt="Searching every disk at once for files with either of two tags" width="1100" height="720" loading="lazy"></a>
+      <figcaption>Searching every disk at once for files with either of two tags</figcaption>
+    </figure>
+    <figure>
+      <a href="/screenshots/com.digitalku.catalogger/tags.png"><img src="/screenshots/com.digitalku.catalogger/tags.png" alt="The tags page, with how many files carry each tag" width="1100" height="720" loading="lazy"></a>
+      <figcaption>The tags page, with how many files carry each tag</figcaption>
+    </figure>
+    <figure>
+      <a href="/screenshots/com.digitalku.catalogger/identical.png"><img src="/screenshots/com.digitalku.catalogger/identical.png" alt="Copies of the same file found across disks, with the one to keep selected" width="1100" height="720" loading="lazy"></a>
+      <figcaption>Copies of the same file found across disks, with the one to keep selected</figcaption>
+    </figure>
+    </div>
+  </section>
+
   <div class="cols">
     <div>
     <section aria-labelledby="about">
@@ -296,14 +324,21 @@ org.freedesktop.UDisks2=talk</pre>
     <section aria-labelledby="new">
       <h2 id="new">What's new</h2>
       <div class="release">
+        <h3>Catalogger 0.1.1 <time datetime="2026-12-12">12 December 2026</time></h3>
+        <p>Fixes a crash, and the tag field drawn over the tags, when the details pane was open and an item with more tags was selected. Screenshots for software centres.</p>
+      </div>
+      <details class="older">
+        <summary>Earlier releases</summary>
+        <div class="release">
         <h3>Catalogger 0.1.0 <time datetime="2026-12-12">12 December 2026</time></h3>
         <p>The first version: catalogs as portable folders, disks recognised by UUID, excluded folders, thumbnails of pictures and videos, search across disks with tags and notes, identical files, tabs, backups, and file operations that keep the catalog up to date.</p>
       </div>
+      </details>
     </section>
     </div>
     <aside class="card" aria-label="Details">
       <dl class="facts">
-        <dt>Version</dt><dd>0.1.0</dd>
+        <dt>Version</dt><dd>0.1.1</dd>
         <dt>Updated</dt><dd>12 December 2026</dd>
         <dt>Download</dt><dd>3.4 MB</dd>
         <dt>Installed</dt><dd>7.3 MB</dd>

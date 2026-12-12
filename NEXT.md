@@ -413,6 +413,22 @@ installation.
   The GPG priming line ran with `!` in the Claude app's message box this
   time and printed OK, and `publish.sh` signed after it.
 
+- **Catalogger 0.1.1**, 2026-12-12 (`v0.1.1`, commit `fc40e6a`, pushed): a
+  fix for a crash in the details pane, and four screenshots
+  (`site/screenshots/com.digitalku.catalogger/`, copies of the repository's
+  `docs/screenshots`). Published as stable
+  `aa1ba51117233f2f5be11eb5433cb0e595e55ced2562157b1daa9d36c739cb72` (app
+  commit `45f235d8…`); 112 files uploaded, nothing deleted. The new deltas
+  are 64 KB and 4 KB. `remote-info` against the live remote says 0.1.1, and
+  the page and its screenshots answer 200.
+
+  **The screenshots must be online before the build.** The metainfo points
+  at `raw.githubusercontent.com/…/v0.1.1/…`, and `appstreamcli compose`
+  quietly drops every screenshot whose URL fails. The first 0.1.1 build ran
+  before the tag was pushed, so its AppStream had none; it was published
+  here (never uploaded), then the tag was pushed, the build run again and
+  published on top. Push the release tag before `build-release.sh`.
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:
