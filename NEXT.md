@@ -1,6 +1,6 @@
 # Where this stands
 
-Last worked on 2026-12-12. Read this, then README.md. A release follows
+Last worked on 2026-12-13. Read this, then README.md. A release follows
 RELEASING.md.
 
 ## Done
@@ -428,6 +428,15 @@ installation.
   before the tag was pushed, so its AppStream had none; it was published
   here (never uploaded), then the tag was pushed, the build run again and
   published on top. Push the release tag before `build-release.sh`.
+
+- **Catalogger 0.2.0**, 2026-12-13 (`v0.2.0`, commit `eb01a73`, pushed
+  before the build): star ratings, custom thumbnails, folder covers, several
+  windows, Clean Up Catalog. Published as stable
+  `653d5725e354805a6e75cd9bec18d3c4039352f3b6768eae3e60734026f165f3` (app
+  commit `d323520d…`), nothing deleted. 3.8 MB to download, 8.3 MB
+  installed; the delta from 0.1.1 is 1.1 MB. A fresh installation's
+  `remote-info` reads the new commit from the live remote, and
+  `/apps/catalogger/` says 0.2.0. The screenshots are unchanged.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
