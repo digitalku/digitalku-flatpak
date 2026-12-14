@@ -448,8 +448,11 @@ installation.
   `/apps/catalogger/` says 0.3.0. The screenshots are unchanged.
 
 - **TuxPlayer 0.1.0**, 2026-12-14, the remote's seventh application
-  (`../tuxplayer`, commit `934b652`, tag `v0.1.0`, not pushed: there is no
-  `github.com/digitalku/tuxplayer` yet, which its page links as Source code).
+  (`../tuxplayer`, commit `91a2b43`, tag `v0.1.0`, pushed with branch
+  `main` to `github.com/digitalku/tuxplayer`, which its page links as Source
+  code). Before that first push its history was rewritten to drop two
+  `Co-Authored-By` lines; the tree is unchanged, so the published build
+  (subject `v0.1.0`, built from `934b652`) holds the same files.
   A video and music player for GNOME in Rust with GTK 4, libadwaita and
   GStreamer; the GNOME 51 runtime carries playbin and gtk4paintablesink, and
   codecs-extra the H.264 and other codecs, so nothing else is built. The
