@@ -508,6 +508,20 @@ installation.
   the shortcuts dialog are in English because `language-pack-gnome-id` is
   not installed on this computer.
 
+- **TuxPlayer 0.2.0**, 2026-12-14 (`v0.2.0`, commit `20f1b23`, pushed
+  before the build): the interface is now in English, at the owner's
+  request, with no translations; the `.desktop` file lost its `[id]` lines
+  and the metainfo its note that the interface is in Indonesian. The demo
+  media and the screenshots were made again in English, and sent to
+  `site/screenshots/com.digitalku.tuxplayer/0.2.0/` before the build, as
+  for 0.1.1. Published as stable
+  `88f4b59de97d9421d0eb15912859a5549d07b5ce563033f8bcbd3fc1b1f00b44` (app
+  commit `0d448485…`), nothing deleted. 622 kB to download, 1.1 MB
+  installed; the delta from 0.1.1 is 32 KB. The dry-run listed TuxPlayer
+  and the appstream only. A fresh installation installed 0.2.0 from the
+  live remote in 1.8 s, and `/apps/tuxplayer/` shows the 0.2.0
+  screenshots.
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:
