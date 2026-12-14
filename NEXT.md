@@ -1,6 +1,6 @@
 # Where this stands
 
-Last worked on 2026-12-13. Read this, then README.md. A release follows
+Last worked on 2026-12-14. Read this, then README.md. A release follows
 RELEASING.md.
 
 ## Done
@@ -446,6 +446,29 @@ installation.
   installed; the delta from 0.2.0 is 840 KB. A fresh installation's
   `remote-info` reads the new commit from the live remote, and
   `/apps/catalogger/` says 0.3.0. The screenshots are unchanged.
+
+- **TuxPlayer 0.1.0**, 2026-12-14, the remote's seventh application
+  (`../tuxplayer`, commit `934b652`, tag `v0.1.0`, not pushed: there is no
+  `github.com/digitalku/tuxplayer` yet, which its page links as Source code).
+  A video and music player for GNOME in Rust with GTK 4, libadwaita and
+  GStreamer; the GNOME 51 runtime carries playbin and gtk4paintablesink, and
+  codecs-extra the H.264 and other codecs, so nothing else is built. The
+  interface is in Indonesian, which its metainfo says. Listed with
+  `apps/com.digitalku.tuxplayer.conf`, whose homepage is its own page here
+  (`/apps/tuxplayer/`) rather than GitHub, as the owner wants for the other
+  applications later; `site/icons/com.digitalku.tuxplayer.{svg,png}` and
+  `site-src/com.digitalku.tuxplayer.toml` (slug `tuxplayer`, order 70).
+  Published as stable
+  `6cce28eb3d843874b1b428f5e5be9d9a28cfcf0f59bdb9e4eb8c6eaf62d23fda` (app
+  commit `afa8f630…`), nothing deleted. 596.5 kB to download, 1.0 MB
+  installed. A fresh installation installed it from the live remote in 1.4 s,
+  and its `.flatpakref`, page and icon answered 200. No screenshots yet.
+
+  Worth knowing for this app: it asks for `--filesystem=host:ro` so that the
+  subtitles beside a video opened through the portal still load by
+  themselves, and owns `org.mpris.MediaPlayer2.tuxplayer` for GNOME's media
+  controls. To try a build under Broadway, its socket has to be passed in:
+  `--filesystem=xdg-run/broadway6.socket` for display `:5`.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own

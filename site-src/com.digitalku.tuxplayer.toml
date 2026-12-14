@@ -1,0 +1,14 @@
+order = 70
+slug = "tuxplayer"
+card = "Play videos and music on GNOME, and copy the frame on screen or its timestamp with a right click."
+schema_category = "MultimediaApplication"
+links = ["vcs-browser"]
+
+notes = [
+  "TuxPlayer only reads your files. It never changes or deletes them, and nothing leaves your computer.",
+]
+
+[why]
+"filesystems:host:ro" = "Reads the video you open and the subtitles beside it, such as film.srt, so they load by themselves."
+"sockets:pulseaudio" = "Plays the sound."
+"bus:org.mpris.MediaPlayer2.tuxplayer" = "Works with GNOME's media controls and your keyboard's media keys."
