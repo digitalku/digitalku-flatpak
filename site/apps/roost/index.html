@@ -54,10 +54,10 @@
    "author": {
     "@id": "https://www.digitalku.com/#organization"
    },
-   "softwareVersion": "0.4.0",
-   "dateModified": "2026-11-29",
+   "softwareVersion": "0.5.0",
+   "dateModified": "2026-12-14",
    "datePublished": "2026-11-25",
-   "fileSize": "398.0 MB",
+   "fileSize": "398.1 MB",
    "license": "https://spdx.org/licenses/MIT.html",
    "screenshot": [
     "https://flatpak.digitalku.com/screenshots/com.digitalku.roost/library.png",
@@ -317,13 +317,17 @@ org.freedesktop.FileManager1=talk</pre>
     <section aria-labelledby="new">
       <h2 id="new">What's new</h2>
       <div class="release">
-        <h3>Roost 0.4.0 <time datetime="2026-11-29">29 November 2026</time></h3>
-        <p>A library can be opened from another computer on the same network.</p>
-<ul><li>Share on this network… in the ☰ menu now works in this Flatpak, for a phone with Roost Remote and for another computer.</li><li>On the other computer, Connect to a Roost on this network… on the start screen asks for the address and the library&#x27;s password, and the library then opens as if it were there: pictures, video, tags, ratings, notes, folders and the view, written to the library itself.</li><li>Copy file, Copy image, dragging out and Export download the file first. Importing into a library on another computer, and opening its files in other applications, are not possible yet.</li><li>The password is asked once; the system&#x27;s keyring then remembers this computer.</li><li>Both computers need the same version of Roost.</li></ul>
+        <h3>Roost 0.5.0 <time datetime="2026-12-14">14 December 2026</time></h3>
+        <p>A folder can be copied out of the library as it is shown.</p>
+<ul><li>Export folder… in a folder&#x27;s menu copies it out as a directory, with its subfolders as directories inside it.</li><li>Export file properties… writes the tags, source, note and timeline of every file in a folder, with its subtitles, for Catalogger&#x27;s Import File Properties.</li><li>When an import finds files already in the library, Show them selects them and says which folder each is in.</li><li>A very large library opens faster after another Roost has written to it.</li></ul>
       </div>
       <details class="older">
         <summary>Earlier releases</summary>
         <div class="release">
+        <h3>Roost 0.4.0 <time datetime="2026-11-29">29 November 2026</time></h3>
+        <p>A library can be opened from another computer on the same network.</p>
+<ul><li>Share on this network… in the ☰ menu now works in this Flatpak, for a phone with Roost Remote and for another computer.</li><li>On the other computer, Connect to a Roost on this network… on the start screen asks for the address and the library&#x27;s password, and the library then opens as if it were there: pictures, video, tags, ratings, notes, folders and the view, written to the library itself.</li><li>Copy file, Copy image, dragging out and Export download the file first. Importing into a library on another computer, and opening its files in other applications, are not possible yet.</li><li>The password is asked once; the system&#x27;s keyring then remembers this computer.</li><li>Both computers need the same version of Roost.</li></ul>
+      </div><div class="release">
         <h3>Roost 0.3.0 <time datetime="2026-11-27">27 November 2026</time></h3>
         <p>A library can have a password.</p>
 <ul><li>Set password… in the ☰ menu asks for it every time the library is opened, here and from the command line. It keeps others out of Roost; it does not encrypt the files.</li><li>A library with a password can no longer be opened by Roost 0.2 or older. Libraries without one are unchanged.</li><li>Share on this network…, for opening a library from a phone, is new in the ☰ menu, but this Flatpak cannot use the network yet, and the dialog says so.</li></ul>
@@ -331,20 +335,16 @@ org.freedesktop.FileManager1=talk</pre>
         <h3>Roost 0.2.10 <time datetime="2026-11-25">25 November 2026</time></h3>
         <p>The frame a video is showing can be copied as a picture.</p>
 <ul><li>Right-click a video open in the preview and choose Copy this frame: the frame on screen goes to the clipboard at the video&#x27;s full size, ready to paste into an image editor or a chat.</li></ul>
-      </div><div class="release">
-        <h3>Roost 0.2.9 <time datetime="2026-11-25">25 November 2026</time></h3>
-        <p>A file edited in another application now shows its new contents in the preview straight away.</p>
-<ul><li>Before, a picture flipped or retouched elsewhere and saved kept its old look in the preview, and in the inspector, until Roost was restarted.</li><li>The same holds for HEIC, RAW and TIFF photographs and for the pages of a PDF.</li></ul>
       </div>
       </details>
     </section>
     </div>
     <aside class="card" aria-label="Details">
       <dl class="facts">
-        <dt>Version</dt><dd>0.4.0</dd>
-        <dt>Updated</dt><dd>29 November 2026</dd>
+        <dt>Version</dt><dd>0.5.0</dd>
+        <dt>Updated</dt><dd>14 December 2026</dd>
         <dt>Download</dt><dd>152.3 MB</dd>
-        <dt>Installed</dt><dd>398.0 MB</dd>
+        <dt>Installed</dt><dd>398.1 MB</dd>
         <dt>Category</dt><dd>Graphics</dd>
         <dt>Licence</dt><dd>MIT</dd>
         <dt>Runtime</dt><dd>org.freedesktop.Platform 26.08</dd>
@@ -434,7 +434,7 @@ org.freedesktop.FileManager1=talk</pre>
         <img src="/icons/com.digitalku.tuxplayer.svg" alt="" width="56" height="56">
         <div>
           <h3><a href="/apps/tuxplayer/">TuxPlayer</a></h3>
-          <div class="meta">Audio &amp; video · version 0.1.0</div>
+          <div class="meta">Audio &amp; video · version 0.1.1</div>
         </div>
       </header>
       <p>Play videos and music on GNOME, and copy the frame on screen or its timestamp with a right click.</p>

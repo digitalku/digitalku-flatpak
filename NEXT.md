@@ -473,6 +473,41 @@ installation.
   controls. To try a build under Broadway, its socket has to be passed in:
   `--filesystem=xdg-run/broadway6.socket` for display `:5`.
 
+- **Roost 0.5.0**, 2026-12-14 (`../../roost-electron`, tag `v0.5.0`,
+  commit `247d2da`): Export folder…, Export file properties… for
+  Catalogger, Show them after an import finds duplicates, and a very large
+  library opening faster. Published as stable
+  `3aa5f210d097fcb65d97760e41aa2d4a2321679628875a226d8171af55c7aad9` at
+  10:09 the same day, but neither uploaded nor written down here; it was
+  found waiting in `public/` while TuxPlayer 0.1.1 was published, and went
+  out with it on the owner's word. 152.3 MB to download, 398.1 MB
+  installed; the delta from 0.4.0 is 300 KB. A fresh installation's
+  appstream says 0.5.0. The screenshots are unchanged.
+
+  Because the summary covers every application, one upload sends whatever
+  is in `public/`. Run the dry-run and look at the refs and deltas it
+  lists before saying what an upload will publish.
+
+- **TuxPlayer 0.1.1**, 2026-12-14 (`v0.1.1`, commit `927521d`, pushed
+  before the build): an artist name with an ampersand now shows, and the
+  first screenshots. Published as stable
+  `d4127e2abbf798553ae77d9a174c4e5ca2cc628e31f7c78afd06b4c704474dd1` (app
+  commit `4d56a8e0…`), nothing deleted. 622 kB to download, 1.1 MB
+  installed; the delta from 0.1.0 is 84 KB. A fresh installation installed
+  0.1.1 from the live remote in 1.8 s, and `/apps/tuxplayer/` shows the
+  four screenshots.
+
+  The screenshots are served from this site, not from GitHub:
+  `site/screenshots/com.digitalku.tuxplayer/0.1.1/`, which the metainfo
+  points at. They were sent to the bucket alone, with `aws s3 cp` through
+  `scripts/lib.sh`, before `build-release.sh`, so `appstreamcli compose`
+  could fetch them; its composed AppStream held all four. They are taken
+  headless by `scripts/screenshots.sh` in TuxPlayer's repository, which
+  runs a GNOME Shell with a virtual monitor and drives the app through its
+  `TUXPLAYER_TEST` hook, as Catalogger does. libadwaita's own strings in
+  the shortcuts dialog are in English because `language-pack-gnome-id` is
+  not installed on this computer.
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:

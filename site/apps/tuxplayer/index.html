@@ -16,15 +16,15 @@
 <meta property="og:title" content="TuxPlayer for Linux | Digitalku">
 <meta property="og:description" content="TuxPlayer is a simple video and music player for GNOME. Open a file, drop it on the window or pass it on the command line, and it plays, with the controls…">
 <meta property="og:url" content="https://flatpak.digitalku.com/apps/tuxplayer/">
-<meta property="og:image" content="https://flatpak.digitalku.com/og-default.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Linux apps from Digitalku">
+<meta property="og:image" content="https://flatpak.digitalku.com/screenshots/com.digitalku.tuxplayer/0.1.1/player.png">
+<meta property="og:image:width" content="1100">
+<meta property="og:image:height" content="760">
+<meta property="og:image:alt" content="A video with its subtitles, paused">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TuxPlayer for Linux | Digitalku">
 <meta name="twitter:description" content="TuxPlayer is a simple video and music player for GNOME. Open a file, drop it on the window or pass it on the command line, and it plays, with the controls…">
-<meta name="twitter:image" content="https://flatpak.digitalku.com/og-default.png">
-<meta name="twitter:image:alt" content="Linux apps from Digitalku">
+<meta name="twitter:image" content="https://flatpak.digitalku.com/screenshots/com.digitalku.tuxplayer/0.1.1/player.png">
+<meta name="twitter:image:alt" content="A video with its subtitles, paused">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/digitalku.png" type="image/png">
 <link rel="apple-touch-icon" href="/digitalku.png">
@@ -54,11 +54,17 @@
    "author": {
     "@id": "https://www.digitalku.com/#organization"
    },
-   "softwareVersion": "0.1.0",
+   "softwareVersion": "0.1.1",
    "dateModified": "2026-12-14",
    "datePublished": "2026-12-14",
-   "fileSize": "1.0 MB",
+   "fileSize": "1.1 MB",
    "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
+   "screenshot": [
+    "https://flatpak.digitalku.com/screenshots/com.digitalku.tuxplayer/0.1.1/player.png",
+    "https://flatpak.digitalku.com/screenshots/com.digitalku.tuxplayer/0.1.1/copied.png",
+    "https://flatpak.digitalku.com/screenshots/com.digitalku.tuxplayer/0.1.1/audio.png",
+    "https://flatpak.digitalku.com/screenshots/com.digitalku.tuxplayer/0.1.1/shortcuts.png"
+   ],
    "keywords": "video, movie, film, music, audio, player, subtitle, mpris, video, film, musik, lagu, audio, pemutar, subtitle"
   },
   {
@@ -258,6 +264,28 @@
     </div>
   </div>
 
+  <section aria-labelledby="screenshots">
+    <h2 id="screenshots">Screenshots</h2>
+    <div class="shots">
+    <figure>
+      <a href="/screenshots/com.digitalku.tuxplayer/0.1.1/player.png"><img src="/screenshots/com.digitalku.tuxplayer/0.1.1/player.png" alt="A video with its subtitles, paused" width="1100" height="760"></a>
+      <figcaption>A video with its subtitles, paused</figcaption>
+    </figure>
+    <figure>
+      <a href="/screenshots/com.digitalku.tuxplayer/0.1.1/copied.png"><img src="/screenshots/com.digitalku.tuxplayer/0.1.1/copied.png" alt="The frame on screen copied to the clipboard as a picture" width="1100" height="760" loading="lazy"></a>
+      <figcaption>The frame on screen copied to the clipboard as a picture</figcaption>
+    </figure>
+    <figure>
+      <a href="/screenshots/com.digitalku.tuxplayer/0.1.1/audio.png"><img src="/screenshots/com.digitalku.tuxplayer/0.1.1/audio.png" alt="A song, with its title and artist" width="1100" height="760" loading="lazy"></a>
+      <figcaption>A song, with its title and artist</figcaption>
+    </figure>
+    <figure>
+      <a href="/screenshots/com.digitalku.tuxplayer/0.1.1/shortcuts.png"><img src="/screenshots/com.digitalku.tuxplayer/0.1.1/shortcuts.png" alt="The keyboard shortcuts" width="1100" height="760" loading="lazy"></a>
+      <figcaption>The keyboard shortcuts</figcaption>
+    </figure>
+    </div>
+  </section>
+
   <div class="cols">
     <div>
     <section aria-labelledby="about">
@@ -293,17 +321,24 @@ org.mpris.MediaPlayer2.tuxplayer=own</pre>
     <section aria-labelledby="new">
       <h2 id="new">What's new</h2>
       <div class="release">
+        <h3>TuxPlayer 0.1.1 <time datetime="2026-12-14">14 December 2026</time></h3>
+        <p>An artist name with an ampersand, such as Tux &amp; Friends, now shows on the music page instead of nothing. Screenshots for software centres.</p>
+      </div>
+      <details class="older">
+        <summary>Earlier releases</summary>
+        <div class="release">
         <h3>TuxPlayer 0.1.0 <time datetime="2026-12-14">14 December 2026</time></h3>
         <p>The first version: videos and music, five-second skips, full screen, copying a frame or a timestamp, audio tracks and subtitles, media keys, and keyboard shortcuts.</p>
       </div>
+      </details>
     </section>
     </div>
     <aside class="card" aria-label="Details">
       <dl class="facts">
-        <dt>Version</dt><dd>0.1.0</dd>
+        <dt>Version</dt><dd>0.1.1</dd>
         <dt>Updated</dt><dd>14 December 2026</dd>
-        <dt>Download</dt><dd>596.5 kB</dd>
-        <dt>Installed</dt><dd>1.0 MB</dd>
+        <dt>Download</dt><dd>622.0 kB</dd>
+        <dt>Installed</dt><dd>1.1 MB</dd>
         <dt>Category</dt><dd>Audio &amp; video</dd>
         <dt>Licence</dt><dd>GPL-3.0-or-later</dd>
         <dt>Runtime</dt><dd>org.gnome.Platform 51</dd>
@@ -323,7 +358,7 @@ org.mpris.MediaPlayer2.tuxplayer=own</pre>
         <img src="/icons/com.digitalku.roost.svg" alt="" width="56" height="56">
         <div>
           <h3><a href="/apps/roost/">Roost</a></h3>
-          <div class="meta">Graphics · version 0.4.0</div>
+          <div class="meta">Graphics · version 0.5.0</div>
         </div>
       </header>
       <p>Organise, tag and find your visual assets. A local-first digital asset manager for images, video, documents and design files.</p>
