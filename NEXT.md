@@ -438,6 +438,15 @@ installation.
   `remote-info` reads the new commit from the live remote, and
   `/apps/catalogger/` says 0.2.0. The screenshots are unchanged.
 
+- **Catalogger 0.3.0**, 2026-12-14 (`v0.3.0`, commit `e230756`, pushed
+  before the build): Source, merging folders, New File, copy and paste with
+  other apps, Import File Properties from Roost. Published as stable
+  `de0f008eb90e982cdd7f556c82ce2dc79210535e142a6848ec8e8680d76134e9` (app
+  commit `c58b70d9…`), nothing deleted. 3.9 MB to download, 8.6 MB
+  installed; the delta from 0.2.0 is 840 KB. A fresh installation's
+  `remote-info` reads the new commit from the live remote, and
+  `/apps/catalogger/` says 0.3.0. The screenshots are unchanged.
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:
