@@ -535,6 +535,17 @@ installation.
   appstream still said 0.3.0 until it refreshes. The screenshots are
   unchanged.
 
+- **Catalogger 1.1.0**, 2026-12-16 (`v1.1.0`, commit `613c6a1`, pushed
+  before the build): locations instead of disks, each with the icon of what
+  it is; the search bar's Tags menu following This Location / This Folder;
+  Identical Files' Attached Locations Only; identical copies before tags in
+  the inspector. Published as stable
+  `c118aec40d67a2534bcbbf4c4fd4e98358755f7850f0858ac671b1a7b44e015e`, nothing
+  deleted. 4.1 MB to download, 9.1 MB installed. `remote-info --log` reads
+  the new commit from the live remote, and `/apps/catalogger/` says 1.1.0.
+  The screenshots are unchanged (they still say "disk" where the app now
+  says location).
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:
