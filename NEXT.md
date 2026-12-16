@@ -565,6 +565,16 @@ installation.
   commit `45a932c9…`), nothing deleted from the bucket. Delta from 1.2.0
   612 KB. `remote-info --log` reads the new commit from the live remote,
   and `/apps/catalogger/` says 1.2.1. The screenshots are unchanged.
+- **Catalogger 1.3.0**, 2026-12-17 (`v1.3.0`, commit `a3119a0`, pushed
+  before the build): the inspector's tag field lists recent and matching
+  tags, a tag chip's name searches its tag, and Import File Properties
+  imports the files it finds instead of stopping. Published as stable
+  `2dfbd8dfd3c73333cdc6240578b05c291aa2cd2a2c4db4b08f208b4f9d986570` (app
+  commit `0190757b…`), nothing deleted from the bucket; delta from 1.2.1 not
+  measured. A fresh installation reads Version 1.3.0 from the live remote
+  (a system installation shows the old version until its appstream is
+  refreshed), and `/apps/catalogger/` says 1.3.0. The screenshots are
+  unchanged.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
