@@ -575,6 +575,14 @@ installation.
   (a system installation shows the old version until its appstream is
   refreshed), and `/apps/catalogger/` says 1.3.0. The screenshots are
   unchanged.
+- **Catalogger 1.3.1**, 2026-12-17 (`v1.3.1`, commit `443af12`, pushed
+  before the build): the window no longer sticks after a note or source on
+  several selected items (the save redrew a row the focus was moving into;
+  GTK looped on criticals). Published as stable
+  `dd12ddfe97ad9c3af47aebb456baaad6a7f52a9b9168e3e530b938895123db09` (app
+  commit `c0c08c87…`), nothing deleted from the bucket; delta from 1.3.0 not
+  measured. A fresh installation reads Version 1.3.1 from the live remote,
+  and `/apps/catalogger/` says 1.3.1. The screenshots are unchanged.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
