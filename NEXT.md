@@ -1,6 +1,6 @@
 # Where this stands
 
-Last worked on 2026-12-14. Read this, then README.md. A release follows
+Last worked on 2026-12-16. Read this, then README.md. A release follows
 RELEASING.md.
 
 ## Done
@@ -521,6 +521,19 @@ installation.
   and the appstream only. A fresh installation installed 0.2.0 from the
   live remote in 1.8 s, and `/apps/tuxplayer/` shows the 0.2.0
   screenshots.
+
+- **Catalogger 1.0.0**, 2026-12-16 (`v1.0.0`, commit `91ecd24`, pushed
+  before the build): search by relevance, per-catalog settings, the
+  Identical Files page, bigger grid sizes and a compact list, Open Catalog
+  in a new window, items gone kept until Clean Up, and Open With listing
+  Flatpak apps (the manifest adds `/var/lib/flatpak:ro` and
+  `xdg-data/flatpak:ro`). Published as stable
+  `78b28c7d934419a59ea6c25fd6ab75f136f206d114296665cb1e179027a4cc74` (app
+  commit `95ceb3bb…`), nothing deleted. 4.0 MB to download, 8.8 MB
+  installed. `remote-info --log` reads the new commit from the live
+  remote, and `/apps/catalogger/` says 1.0.0; this machine's system
+  appstream still said 0.3.0 until it refreshes. The screenshots are
+  unchanged.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
