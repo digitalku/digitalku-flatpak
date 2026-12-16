@@ -556,6 +556,16 @@ installation.
   remote, and `/apps/catalogger/` says 1.2.0; this machine's appstream
   still said 1.1.0 until it refreshes. The screenshots are unchanged.
 
+- **Catalogger 1.2.1**, 2026-12-16 (`v1.2.1`, commit `55c05f4`, pushed
+  before the build): files open the first time from the Flatpak (a D-Bus
+  activatable app such as Loupe that was not running got its Open call
+  lost through `gio launch`; now `gdbus call`, waited for, with an
+  activation token). Published as stable
+  `8f78f2a4448107b7741d5c9700a959bc04a7d77f33d2642b0aa3aac0651143d0` (app
+  commit `45a932c9…`), nothing deleted from the bucket. Delta from 1.2.0
+  612 KB. `remote-info --log` reads the new commit from the live remote,
+  and `/apps/catalogger/` says 1.2.1. The screenshots are unchanged.
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:
