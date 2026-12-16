@@ -546,6 +546,16 @@ installation.
   The screenshots are unchanged (they still say "disk" where the app now
   says location).
 
+- **Catalogger 1.2.0**, 2026-12-16 (`v1.2.0`, commit `f83104e`, pushed
+  before the build): Undo/Redo of file operations (Ctrl+Z, five steps),
+  locations in any order by dragging them in the sidebar, and quick drags
+  from grid and list items. Published as stable
+  `3c9c1faa963e0976c7678cf511f3b1c6eb8a4b2e5ab55e917a640a4aa5d71b3d` (app
+  commit `7086b30c…`), nothing deleted from the bucket. 4.2 MB to download,
+  9.2 MB installed. `remote-info --log` reads the new commit from the live
+  remote, and `/apps/catalogger/` says 1.2.0; this machine's appstream
+  still said 1.1.0 until it refreshes. The screenshots are unchanged.
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:
