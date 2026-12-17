@@ -615,6 +615,26 @@ installation.
   Published while another session published Catalogger 1.3.3 from this
   repository; the live summary holds both.
 
+- **TuxPlayer 1.0.0**, 2026-12-17 (`v1.0.0`, commit `bd9eba7`, pushed
+  before the build): a preview of the moment under the pointer on the
+  position bar, a slim YouTube-style control bar that lies over the video
+  in full screen, on-screen feedback for keys (`+15 s`, `55 %`), the volume
+  remembered, a clearer subtitle typeface, and a fuller right-click menu
+  (Save Screenshot As…, Playback Speed, Loop, Show in Files, Properties).
+  Published as stable
+  `4fcfef9256aa1e8849d1f744d74608fc3d8209969edba7493957da7dc236d6e8` (app
+  commit `8e85d38b…`), nothing deleted from the bucket. 681 kB to
+  download, 1.2 MB installed; the delta from 0.2.0 is **137,789 bytes**
+  (`deltas/DU/…-T8…`). Five new screenshots (player, preview, menu, audio,
+  shortcuts) in `site/screenshots/com.digitalku.tuxplayer/1.0.0/`, sent
+  to the bucket alone with `lib.sh`'s `s3 cp` before `build-release.sh`;
+  the composed AppStream holds all five. TuxPlayer's `snap` test step now
+  draws the visible popover over the window, so the preview and the menu
+  show in them. `flatpak remote-info` said 1.0.0 after `flatpak update
+  --appstream digitalku`, and `/apps/tuxplayer/` says 1.0.0. The build was
+  installed into a throwaway installation first; its window was not opened
+  from the Flatpak.
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:
