@@ -1,6 +1,6 @@
 # Where this stands
 
-Last worked on 2026-12-16. Read this, then README.md. A release follows
+Last worked on 2026-12-17. Read this, then README.md. A release follows
 RELEASING.md.
 
 ## Done
@@ -599,6 +599,21 @@ installation.
   1.3.2 not measured. A fresh installation reads Version 1.3.3 from the live
   remote (after `update --appstream`), and `/apps/catalogger/` says 1.3.3.
   The screenshots are unchanged.
+- **Termul 0.3.0**, 2026-12-17 (`../termul`, commit `4c39b8d`, tag
+  `v0.3.0`, pushed with branch `main` before the build): a key's passphrase
+  can be remembered in the keyring (the Secret portal, no new permission)
+  and is handed to `ssh-add` through askpass, so connecting asks nothing;
+  a changed host key is replaced only after a question showing its
+  fingerprint (the Preferences switch is gone); "Remove as Default" in the
+  Keychain. Published as stable
+  `f97682272dafde98b229a2fb8566ad2cd2a5de116896ebad1f5090c646a8fe5a` (app
+  commit `9dd2a558…`), nothing deleted from the bucket; 1.3 MB to download,
+  2.8 MB installed. The delta from 0.2.1 is **225,713 bytes**
+  (`deltas/+I/…-+X…`), larger than before for the libsecret bindings.
+  `flatpak remote-info` said 0.3.0 after `flatpak update --appstream
+  digitalku`, and `/apps/termul/` says 0.3.0 with a note on the keyring.
+  Published while another session published Catalogger 1.3.3 from this
+  repository; the live summary holds both.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own

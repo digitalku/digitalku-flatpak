@@ -5,6 +5,7 @@ schema_category = "UtilitiesApplication"
 
 notes = [
   "Termul reads your `~/.ssh` but never writes to it. It keeps its own known hosts and keys under `~/.var/app/com.digitalku.termul`.",
+  "Key passphrases you ask Termul to remember are kept in your GNOME keyring, through the Secret portal, and given only to `ssh-add`.",
 ]
 
 [why]
