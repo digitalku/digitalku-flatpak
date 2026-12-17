@@ -583,6 +583,14 @@ installation.
   commit `c0c08c87…`), nothing deleted from the bucket; delta from 1.3.0 not
   measured. A fresh installation reads Version 1.3.1 from the live remote,
   and `/apps/catalogger/` says 1.3.1. The screenshots are unchanged.
+- **Catalogger 1.3.2**, 2026-12-17 (`v1.3.2`, commit `eef5246`, pushed
+  before the build): Identical Files' smallest file checked is set in KB
+  (default 1024 = 1 MB), so limits under 1 MB work. Published as stable
+  `912a2a1c9bfdf5301474c01167f96a35139a8c34004ca43562987439006f37ae` (app
+  commit `055c9a3b…`), nothing deleted from the bucket; delta from 1.3.1 not
+  measured. A fresh installation reads Version 1.3.2 from the live remote
+  (after `update --appstream`), and `/apps/catalogger/` says 1.3.2. The
+  screenshots are unchanged.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
