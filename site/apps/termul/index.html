@@ -54,10 +54,10 @@
    "author": {
     "@id": "https://www.digitalku.com/#organization"
    },
-   "softwareVersion": "0.2.1",
-   "dateModified": "2026-12-06",
+   "softwareVersion": "0.3.0",
+   "dateModified": "2026-12-17",
    "datePublished": "2026-12-05",
-   "fileSize": "2.6 MB",
+   "fileSize": "2.8 MB",
    "license": "https://spdx.org/licenses/MIT.html",
    "keywords": "ssh, terminal, server, remote, yubikey, keychain, snippet",
    "sameAs": "https://github.com/digitalku/termul"
@@ -264,12 +264,13 @@
     <section aria-labelledby="about">
       <h2 id="about">About Termul</h2>
       <p>A native SSH client for GNOME. Paste an ssh command into Quick Connect, and Termul opens it in a tab and remembers it.</p>
-<ul><li>Quick Connect accepts lines such as ssh root@192.0.2.10 -p 2222</li><li>The last 200 connections are kept, with each server&#x27;s hostname, and any can be saved with a name</li><li>A keychain of SSH keys, including YubiKey FIDO2 keys, with a default key tried first</li><li>Optionally trusts new hosts and replaces changed host keys automatically</li><li>Snippets: commands typed into the terminal with a click</li><li>Terminal color schemes, and optional select to copy and right-click to paste</li></ul>
+<ul><li>Quick Connect accepts lines such as ssh root@192.0.2.10 -p 2222</li><li>The last 200 connections are kept, with each server&#x27;s hostname, and any can be saved with a name</li><li>A keychain of SSH keys, including YubiKey FIDO2 keys, with a default key tried first</li><li>Key passphrases can be remembered in the GNOME keyring, so connecting asks for nothing</li><li>Optionally trusts new hosts, and asks before replacing a changed host key</li><li>Snippets: commands typed into the terminal with a click</li><li>Terminal color schemes, and optional select to copy and right-click to paste</li></ul>
 <p>The connections are made by OpenSSH itself.</p>
     </section>
     <section aria-labelledby="before">
       <h2 id="before">Before you install</h2>
       <p>Termul reads your <code>~/.ssh</code> but never writes to it. It keeps its own known hosts and keys under <code>~/.var/app/com.digitalku.termul</code>.</p>
+      <p>Key passphrases you ask Termul to remember are kept in your GNOME keyring, through the Secret portal, and given only to <code>ssh-add</code>.</p>
     </section>
     <section aria-labelledby="permissions">
       <h2 id="permissions">What it can reach</h2>
@@ -294,13 +295,18 @@ filesystems=~/.ssh:ro;</pre>
     <section aria-labelledby="new">
       <h2 id="new">What's new</h2>
       <div class="release">
-        <h3>Termul 0.2.1 <time datetime="2026-12-06">6 December 2026</time></h3>
-        <p>When a server refuses the key and asks for a password, the tab now offers another key right away: choosing one stops that attempt and connects again with it. The password is still typed into OpenSSH&#x27;s own prompt.</p>
-<p>When the server can&#x27;t be reached at all (connection refused, no answer, or an unknown name), the banner now says so and names the port or host, since another key or a password can&#x27;t help there.</p>
+        <h3>Termul 0.3.0 <time datetime="2026-12-17">17 December 2026</time></h3>
+        <p>A key&#x27;s passphrase can now be remembered: type it when pasting or importing the key, or later with the key&#x27;s &quot;Remember Passphrase…&quot; in the Keychain. It is checked, kept in the GNOME keyring, and connecting with the key no longer asks for it. Other keys with a passphrase stay unlocked in ssh-agent until you log out, or for as long as Preferences says.</p>
+<p>When a server&#x27;s host key has changed, Termul now asks right away, showing the new key&#x27;s fingerprint, instead of following a switch in Preferences. It only takes the key you were shown.</p>
+<p>The default key can be removed from the Keychain, so each new connection asks which key to use.</p>
       </div>
       <details class="older">
         <summary>Earlier releases</summary>
         <div class="release">
+        <h3>Termul 0.2.1 <time datetime="2026-12-06">6 December 2026</time></h3>
+        <p>When a server refuses the key and asks for a password, the tab now offers another key right away: choosing one stops that attempt and connects again with it. The password is still typed into OpenSSH&#x27;s own prompt.</p>
+<p>When the server can&#x27;t be reached at all (connection refused, no answer, or an unknown name), the banner now says so and names the port or host, since another key or a password can&#x27;t help there.</p>
+      </div><div class="release">
         <h3>Termul 0.2.0 <time datetime="2026-12-05">5 December 2026</time></h3>
         <p>With no default key set, Termul now asks before connecting whether to sign in with a password or a key, and remembers the answer for that connection.</p>
 <p>Preferences has terminal color schemes (GNOME, Tango, Catppuccin, Gruvbox, Solarized, Dracula, Monokai, One Dark and Nord) with a preview, and an option to copy selected text at once and paste with a right click.</p>
@@ -313,10 +319,10 @@ filesystems=~/.ssh:ro;</pre>
     </div>
     <aside class="card" aria-label="Details">
       <dl class="facts">
-        <dt>Version</dt><dd>0.2.1</dd>
-        <dt>Updated</dt><dd>6 December 2026</dd>
-        <dt>Download</dt><dd>1.2 MB</dd>
-        <dt>Installed</dt><dd>2.6 MB</dd>
+        <dt>Version</dt><dd>0.3.0</dd>
+        <dt>Updated</dt><dd>17 December 2026</dd>
+        <dt>Download</dt><dd>1.3 MB</dd>
+        <dt>Installed</dt><dd>2.8 MB</dd>
         <dt>Category</dt><dd>Network</dd>
         <dt>Licence</dt><dd>MIT</dd>
         <dt>Runtime</dt><dd>org.gnome.Platform 51</dd>
@@ -393,7 +399,7 @@ filesystems=~/.ssh:ro;</pre>
         <img src="/icons/com.digitalku.catalogger.svg" alt="" width="56" height="56">
         <div>
           <h3><a href="/apps/catalogger/">Catalogger</a></h3>
-          <div class="meta">Utilities · version 1.3.2</div>
+          <div class="meta">Utilities · version 1.3.3</div>
         </div>
       </header>
       <p>Keep a catalog of your disks and browse, search and tag their files, also when a disk is in a drawer.</p>

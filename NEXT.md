@@ -591,6 +591,14 @@ installation.
   measured. A fresh installation reads Version 1.3.2 from the live remote
   (after `update --appstream`), and `/apps/catalogger/` says 1.3.2. The
   screenshots are unchanged.
+- **Catalogger 1.3.3**, 2026-12-17 (`v1.3.3`, commit `91a6237`, pushed
+  before the build): Identical Files remembers the copy chosen in each set
+  while the window is open (Show in Folder then Back lost it). Published as
+  stable `8981010a1cf8ab272594e5de77ab01b4315dcf00819c1591ed47405ddb984c0c`
+  (app commit `10be91c4…`), nothing deleted from the bucket; delta from
+  1.3.2 not measured. A fresh installation reads Version 1.3.3 from the live
+  remote (after `update --appstream`), and `/apps/catalogger/` says 1.3.3.
+  The screenshots are unchanged.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
