@@ -634,6 +634,16 @@ installation.
   --appstream digitalku`, and `/apps/tuxplayer/` says 1.0.0. The build was
   installed into a throwaway installation first; its window was not opened
   from the Flatpak.
+- **Catalogger 1.4.0**, 2026-12-20 (`v1.4.0`, commit `d35bf08`, pushed
+  before the build): Hide Code Files in search (source code, build output
+  and folders such as `node_modules` left out; `is:code` finds them), and
+  its notifications withdrawn once seen, so the dock badge goes. Published
+  as stable `f530a760c07c25ffe1a491fa6ce2b86c82bd3923d48ac6587eb0034e17b205ca`
+  (build `f26f2734…`), nothing deleted from the bucket; 4.2 MB to download,
+  9.3 MB installed; delta from 1.3.3 not measured. `flatpak remote-info`
+  said 1.4.0 after `flatpak update --appstream digitalku`, and
+  `/apps/catalogger/` says 1.4.0. The screenshots are unchanged. The
+  Flatpak build was not installed or opened.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
