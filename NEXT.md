@@ -1,6 +1,6 @@
 # Where this stands
 
-Last worked on 2026-12-17. Read this, then README.md. A release follows
+Last worked on 2026-12-20. Read this, then README.md. A release follows
 RELEASING.md.
 
 ## Done
@@ -373,6 +373,16 @@ installation.
   download, 9.5 MB installed. The delta from 0.2.3 is **20,653 bytes**
   (`deltas/Na/…-6v…`). `flatpak remote-info` said 0.2.4 after `flatpak
   update --appstream digitalku`.
+
+- **Remotter 0.2.5**, 2026-12-20 (`v0.2.5`, commit `5f7cd86`, pushed with
+  branch `main`): the login form of a Quick Connect has "Save to Saved
+  connections" (it was a "Save password" switch that could not be turned
+  on); once the login succeeds the connection is saved with its user name
+  and password. Published as stable
+  `5fd16cced7f2b9591b6bf28c531c27b61b21798abe6933723ba1c9ddf23d73bf`
+  (app commit `ef220430…`), nothing deleted from the bucket; 3.9 MB to
+  download, 9.5 MB installed. The delta from 0.2.4 is **38,357 bytes**
+  (`deltas/6v/…-X9…`). `flatpak remote-info` said 0.2.5.
 
 - **The site as Linux apps from Digitalku**, 2026-12-12: a page for each
   application at `/apps/<slug>/` beside the front page, all written by
