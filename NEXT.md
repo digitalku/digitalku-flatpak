@@ -654,6 +654,19 @@ installation.
   said 1.4.0 after `flatpak update --appstream digitalku`, and
   `/apps/catalogger/` says 1.4.0. The screenshots are unchanged. The
   Flatpak build was not installed or opened.
+- **Catalogger 1.5.0**, 2026-12-20 (`v1.5.0`, commit `8307886`, pushed
+  before the build; the tag was first at `3d35c9f`, built but never
+  published, then moved when the owner added more to 1.5.0): Exclude Code
+  Files from Index replaces Hide Code Files (code files left out of the
+  catalog; on 1.88 million entries the database went from 596 to 320 MB
+  after Clean Up), and the search gains This Folder, Including Not Indexed
+  and the location's name in its scope menu. Published as stable
+  `5ab7b1c9e2753c927e46e3a70fbf9f875762a722df96c4fe9b98b749cdea89ad`
+  (build `0fd2ab05…`), nothing deleted from the bucket; 4.3 MB to
+  download, 9.5 MB installed; delta from 1.4.0 not measured.
+  `flatpak remote-info` said 1.5.0 after `flatpak update --appstream
+  digitalku`, and `/apps/catalogger/` says 1.5.0. The screenshots are
+  unchanged. The Flatpak build was not installed or opened.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own

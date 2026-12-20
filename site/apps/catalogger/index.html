@@ -54,10 +54,10 @@
    "author": {
     "@id": "https://www.digitalku.com/#organization"
    },
-   "softwareVersion": "1.4.0",
+   "softwareVersion": "1.5.0",
    "dateModified": "2026-12-20",
    "datePublished": "2026-12-17",
-   "fileSize": "9.3 MB",
+   "fileSize": "9.5 MB",
    "license": "https://spdx.org/licenses/MIT.html",
    "screenshot": [
     "https://flatpak.digitalku.com/screenshots/com.digitalku.catalogger/library.png",
@@ -326,31 +326,33 @@ org.freedesktop.UDisks2=talk</pre>
     <section aria-labelledby="new">
       <h2 id="new">What's new</h2>
       <div class="release">
-        <h3>Catalogger 1.4.0 <time datetime="2026-12-20">20 December 2026</time></h3>
-        <p>Search can leave out code files: turn on Hide Code Files under the filter button, and source code, build output and everything in folders such as node_modules no longer crowd the results. Search for is:code to find them anyway.</p>
-<p>Catalogger&#x27;s notifications now go away once you have seen them, so the badge on its icon in the dock goes too.</p>
+        <h3>Catalogger 1.5.0 <time datetime="2026-12-20">20 December 2026</time></h3>
+        <p>Code files can stay out of the catalog: turn on Exclude Code Files from Index in Preferences, and source code, build output and project data are no longer cataloged, which keeps the catalog much smaller. Their folders stay, and an attached location still shows them when you browse, marked as not indexed.</p>
+<p>Search can look at what is not indexed too: choose This Folder, Including Not Indexed, and code files and the contents of excluded folders are found on the disk, among the other results. The search menu also names the location it searches, such as In “Projects”, instead of This Location.</p>
+<p>This replaces Hide Code Files under the filter button. Folder sizes are also kept right when exclude patterns change during a scan.</p>
       </div>
       <details class="older">
         <summary>Earlier releases</summary>
         <div class="release">
+        <h3>Catalogger 1.4.0 <time datetime="2026-12-20">20 December 2026</time></h3>
+        <p>Search can leave out code files: turn on Hide Code Files under the filter button, and source code, build output and everything in folders such as node_modules no longer crowd the results. Search for is:code to find them anyway.</p>
+<p>Catalogger&#x27;s notifications now go away once you have seen them, so the badge on its icon in the dock goes too.</p>
+      </div><div class="release">
         <h3>Catalogger 1.3.3 <time datetime="2026-12-17">17 December 2026</time></h3>
         <p>In Identical Files, the copy you select to keep in each set stays selected while the window is open, also after Show in Folder and Back. Before, every set went back to its oldest copy.</p>
       </div><div class="release">
         <h3>Catalogger 1.3.2 <time datetime="2026-12-17">17 December 2026</time></h3>
         <p>The smallest file checked for identical copies is now set in KB in Preferences, so limits under 1 MB, such as 100 KB, can be used. The default stays 1 MB (1024 KB), and a limit set before is kept.</p>
-      </div><div class="release">
-        <h3>Catalogger 1.3.1 <time datetime="2026-12-17">17 December 2026</time></h3>
-        <p>The window no longer gets stuck after writing a note or a source on several selected files and then clicking back into the files.</p>
       </div>
       </details>
     </section>
     </div>
     <aside class="card" aria-label="Details">
       <dl class="facts">
-        <dt>Version</dt><dd>1.4.0</dd>
+        <dt>Version</dt><dd>1.5.0</dd>
         <dt>Updated</dt><dd>20 December 2026</dd>
-        <dt>Download</dt><dd>4.2 MB</dd>
-        <dt>Installed</dt><dd>9.3 MB</dd>
+        <dt>Download</dt><dd>4.3 MB</dd>
+        <dt>Installed</dt><dd>9.5 MB</dd>
         <dt>Category</dt><dd>Utilities</dd>
         <dt>Licence</dt><dd>MIT</dd>
         <dt>Runtime</dt><dd>org.gnome.Platform 51</dd>
