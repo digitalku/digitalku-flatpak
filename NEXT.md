@@ -669,9 +669,11 @@ installation.
   unchanged. The Flatpak build was not installed or opened.
 
 - **FocusFlow 0.1.0**, 2026-12-20, the remote's eighth application
-  (`../../FocusFlow`, commit `bce395b`, tag `v0.1.0`, pushed with branch
+  (`../../FocusFlow`, commit `1e2f77b`, tag `v0.1.0`, pushed with branch
   `main` to `github.com/digitalku/focusflow`, public, which its page links
-  as Source code). Its earlier commits still carry `Co-Authored-By` lines.
+  as Source code). After the first push its history was rewritten to drop
+  six `Co-Authored-By` lines and force-pushed; the tree is unchanged, so the
+  published build (built from `bce395b`) holds the same files.
   A task manager in Rust with GTK 4 and libadwaita, local first, with sync
   through Dropbox (OAuth PKCE, redirect `http://localhost:53682/dropbox`,
   Dropbox app `DigitalkuFocusFlow` still in Development status, so only the
