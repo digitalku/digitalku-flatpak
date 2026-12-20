@@ -668,6 +668,28 @@ installation.
   digitalku`, and `/apps/catalogger/` says 1.5.0. The screenshots are
   unchanged. The Flatpak build was not installed or opened.
 
+- **FocusFlow 0.1.0**, 2026-12-20, the remote's eighth application
+  (`../../FocusFlow`, commit `bce395b`, tag `v0.1.0`, pushed with branch
+  `main` to `github.com/digitalku/focusflow`, public, which its page links
+  as Source code). Its earlier commits still carry `Co-Authored-By` lines.
+  A task manager in Rust with GTK 4 and libadwaita, local first, with sync
+  through Dropbox (OAuth PKCE, redirect `http://localhost:53682/dropbox`,
+  Dropbox app `DigitalkuFocusFlow` still in Development status, so only the
+  owner's account can sign in) or a folder. The app id was
+  `id.digitalku.FocusFlow` until this release and is now
+  `com.digitalku.focusflow`. Licence `LicenseRef-proprietary`, as its
+  `Cargo.toml` says `UNLICENSED`. Listed with
+  `apps/com.digitalku.focusflow.conf`,
+  `site/icons/com.digitalku.focusflow.{svg,png}` (the PNG rendered with
+  the GNOME SDK's `rsvg-convert`) and `site-src/com.digitalku.focusflow.toml`
+  (slug `focusflow`, order 80). Published as stable
+  `3896da272acb9bb44be933903cefdf5107a7ce67afeef2af30c24d48a187647d`
+  (build `a0ba0041…`), nothing deleted. 5.8 MB to download, 14.0 MB
+  installed. `remote-info` against the live remote reads the commit, and
+  its `.flatpakref` and `/apps/focusflow/` answer 200. The build started
+  under `flatpak-builder --run` with a scratch data folder; it was not
+  installed from the remote. No screenshots yet.
+
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
 terminal, which keeps the passphrase for ten minutes:

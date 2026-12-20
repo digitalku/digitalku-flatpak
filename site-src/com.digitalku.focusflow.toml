@@ -1,0 +1,13 @@
+order = 80
+slug = "focusflow"
+card = "Plan and do your tasks: projects, tags, defer and due dates, and review, kept on your computer and synced through Dropbox."
+schema_category = "ProductivityApplication"
+links = ["vcs-browser"]
+
+notes = [
+  "Your tasks are kept on your computer, under `~/.var/app/com.digitalku.focusflow`. With Dropbox sync on, FocusFlow sees only its own folder in your Dropbox, `Apps/DigitalkuFocusFlow`.",
+  "The Dropbox sign-in is kept in your GNOME keyring, through the Secret portal.",
+]
+
+[why]
+"shared:network" = "Syncs with Dropbox, and receives the Dropbox sign-in back from your browser on this computer (localhost)."
