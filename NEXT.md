@@ -706,6 +706,17 @@ installation.
   `flatpak remote-info` said 0.2.0 after `flatpak update --appstream
   digitalku`, and `/apps/focusflow/` says 0.2.0. The Flatpak build was not
   installed or opened; the same commit was tried with `cargo run`.
+- **FocusFlow 0.2.1**, 2026-12-21 (`v0.2.1`, commit `fed51fa`, pushed with
+  `main` to `github.com/digitalku/focusflow` before the build): an action
+  checked off stays in the list, checked, until another view is picked,
+  instead of vanishing at once when completed actions are hidden.
+  Published as stable
+  `142db64284f78f88e820f7a344521f433ac12f40562ff7885c0c83aff66aaec5`
+  (build `82e899d9…`), nothing deleted from the bucket; 5.8 MB to
+  download, 14.1 MB installed, 0.40 MB delta from 0.2.0.
+  `flatpak remote-info` said 0.2.1 after `flatpak update --appstream
+  digitalku`, and `/apps/focusflow/` says 0.2.1. The Flatpak build was not
+  installed or opened; the change was tried with `cargo run`.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
