@@ -691,6 +691,21 @@ installation.
   its `.flatpakref` and `/apps/focusflow/` answer 200. The build started
   under `flatpak-builder --run` with a scratch data folder; it was not
   installed from the remote. No screenshots yet.
+- **FocusFlow 0.2.0**, 2026-12-21 (`v0.2.0`, commit `ad37c94`, pushed with
+  `main` to `github.com/digitalku/focusflow` before the build): Quick Entry
+  (Ctrl+N) adds a task to the Inbox or a picked project; a new action next
+  to a selected task takes its project and dates; sync runs a minute after
+  a change and every five minutes instead of three seconds and every
+  minute, and the sync button opens the sync settings with where and when
+  it last synced; notes save after a minute or on leaving them; the
+  Dropbox token saved under `id.digitalku.FocusFlow` moves to the new app
+  id, and Sign In Again renews a refused sign-in. Published as stable
+  `ea651a0829bab3aaecfdc65b2218506cbea5230dcf3e7328004e871f2ed99e3c`
+  (build `1ff67964…`), nothing deleted from the bucket; 5.8 MB to
+  download, 14.1 MB installed, 0.67 MB delta from 0.1.0.
+  `flatpak remote-info` said 0.2.0 after `flatpak update --appstream
+  digitalku`, and `/apps/focusflow/` says 0.2.0. The Flatpak build was not
+  installed or opened; the same commit was tried with `cargo run`.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
