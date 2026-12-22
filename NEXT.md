@@ -717,6 +717,22 @@ installation.
   `flatpak remote-info` said 0.2.1 after `flatpak update --appstream
   digitalku`, and `/apps/focusflow/` says 0.2.1. The Flatpak build was not
   installed or opened; the change was tried with `cargo run`.
+- **FocusFlow 0.2.2** was tagged (`v0.2.2`, commit `f692841`) and pushed,
+  but never built or published: its change ships in 0.2.3.
+- **FocusFlow 0.2.3**, 2026-12-22 (`v0.2.3`, commit `edc8823`, pushed with
+  `main` to `github.com/digitalku/focusflow` before the build): fixes a
+  freeze when leaving a note in the inspector (0.2.1 hung there once, with
+  a flood of `gtk_widget_get_parent` assertions); dates typed in words;
+  Delete Now in Recently Deleted purges on every device; actions moved,
+  redated, flagged or tagged stay in the list, faded, until another view
+  is picked. Published as stable
+  `d181da5234a9e34a9fc93d14cc31f3eae8bb9c1c61a9f3407c01daeefc1218b7`
+  (build `79cf4266…`), nothing deleted from the bucket; 5.8 MB to
+  download, 14.2 MB installed, 0.82 MB delta from 0.2.1.
+  `flatpak remote-info` said 0.2.3 after `flatpak update --appstream
+  digitalku`, and `/apps/focusflow/` says 0.2.3. The Flatpak build was not
+  installed or opened; the freeze was not reproduced, and the changes were
+  tried with `cargo run`.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
