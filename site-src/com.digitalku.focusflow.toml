@@ -1,6 +1,6 @@
 order = 80
 slug = "focusflow"
-card = "Plan and do your tasks: projects, tags, defer and due dates, and review, kept on your computer and synced through Dropbox."
+card = "Plan and do your tasks: projects, tags, and defer and due dates, kept on your computer and synced through Dropbox."
 schema_category = "ProductivityApplication"
 links = ["vcs-browser"]
 

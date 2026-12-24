@@ -744,6 +744,20 @@ installation.
   `flatpak remote-info` said 1.6.0 after `flatpak update --appstream
   digitalku`, and `/apps/catalogger/` says 1.6.0. The screenshots are
   unchanged. The Flatpak build was not installed or opened.
+- **FocusFlow 0.2.4**, 2026-12-24 (`v0.2.4`, commit `1d18cf5`, pushed with
+  `main` to `github.com/digitalku/focusflow` before publishing): the list
+  no longer jumps to the top when an action is checked off; undo and redo;
+  a Focus button; right click beside Projects to focus or delete, with a
+  question before deleting a project and no deleting a folder that has
+  projects in it; Search is Ctrl+F; the Review perspective is gone.
+  Published as stable
+  `1d093a1d0a7cebc1d132cb8a08e19e5d4e298a351d29390f9e423825c91a305e`
+  (build `675320dc…`), nothing deleted from the bucket; 6.1 MB to
+  download, 16.9 MB installed, 1.10 MB delta from 0.2.3.
+  `flatpak remote-info` said 0.2.4 after `flatpak update --appstream
+  digitalku`, and `/apps/focusflow/` says 0.2.4. The Flatpak build was
+  opened from a throwaway installation in a headless session before it was
+  published: adding a task and undoing it worked.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FocusFlow for Linux · Plan and do your tasks, local first | Digitalku</title>
-<meta name="description" content="FocusFlow for Linux: A task manager for GNOME, built around projects, tags and review. Your tasks live on your computer and work without a connection; sync…">
+<meta name="description" content="FocusFlow for Linux: A task manager for GNOME, built around projects, tags and dates. Your tasks live on your computer and work without a connection; sync…">
 <link rel="canonical" href="https://flatpak.digitalku.com/apps/focusflow/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#05396b" media="(prefers-color-scheme: light)">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Digitalku Linux apps">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="FocusFlow for Linux · Plan and do your tasks, local first | Digitalku">
-<meta property="og:description" content="FocusFlow for Linux: A task manager for GNOME, built around projects, tags and review. Your tasks live on your computer and work without a connection; sync…">
+<meta property="og:description" content="FocusFlow for Linux: A task manager for GNOME, built around projects, tags and dates. Your tasks live on your computer and work without a connection; sync…">
 <meta property="og:url" content="https://flatpak.digitalku.com/apps/focusflow/">
 <meta property="og:image" content="https://flatpak.digitalku.com/og-default.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Linux apps from Digitalku">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FocusFlow for Linux · Plan and do your tasks, local first | Digitalku">
-<meta name="twitter:description" content="FocusFlow for Linux: A task manager for GNOME, built around projects, tags and review. Your tasks live on your computer and work without a connection; sync…">
+<meta name="twitter:description" content="FocusFlow for Linux: A task manager for GNOME, built around projects, tags and dates. Your tasks live on your computer and work without a connection; sync…">
 <meta name="twitter:image" content="https://flatpak.digitalku.com/og-default.png">
 <meta name="twitter:image:alt" content="Linux apps from Digitalku">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -36,7 +36,7 @@
    "@type": "SoftwareApplication",
    "@id": "https://flatpak.digitalku.com/apps/focusflow/#app",
    "name": "FocusFlow",
-   "description": "A task manager for GNOME, built around projects, tags and review. Your tasks live on your computer and work without a connection; sync keeps your devices in step.",
+   "description": "A task manager for GNOME, built around projects, tags and dates. Your tasks live on your computer and work without a connection; sync keeps your devices in step.",
    "url": "https://flatpak.digitalku.com/apps/focusflow/",
    "applicationCategory": "ProductivityApplication",
    "operatingSystem": "Linux",
@@ -54,10 +54,10 @@
    "author": {
     "@id": "https://www.digitalku.com/#organization"
    },
-   "softwareVersion": "0.2.3",
-   "dateModified": "2026-12-22",
+   "softwareVersion": "0.2.4",
+   "dateModified": "2026-12-24",
    "datePublished": "2026-12-21",
-   "fileSize": "14.2 MB",
+   "fileSize": "16.9 MB",
    "license": "https://spdx.org/licenses/LicenseRef-proprietary.html",
    "sameAs": "https://github.com/digitalku/focusflow"
   },
@@ -262,8 +262,8 @@
     <div>
     <section aria-labelledby="about">
       <h2 id="about">About FocusFlow</h2>
-      <p>A task manager for GNOME, built around projects, tags and review. Your tasks live on your computer and work without a connection; sync keeps your devices in step.</p>
-<ul><li>Inbox, Projects, Forecast, Flagged, No Date, Review and Completed perspectives</li><li>Folders and projects, parallel or sequential, with actions nested inside actions</li><li>Defer and due dates, repeating tasks, flags and waiting</li><li>Tags with colors, a quick filter that narrows every perspective, and default tags per project</li><li>Select several tasks to edit, move or complete them together</li><li>Sync through Dropbox, or through any folder another tool keeps in sync</li><li>Back up to a file and restore from it; deleted tasks can be brought back</li></ul>
+      <p>A task manager for GNOME, built around projects, tags and dates. Your tasks live on your computer and work without a connection; sync keeps your devices in step.</p>
+<ul><li>Inbox, Projects, Forecast, Flagged, No Date and Completed perspectives</li><li>Folders and projects, parallel or sequential, with actions nested inside actions</li><li>Defer and due dates, repeating tasks, flags and waiting</li><li>Tags with colors, a quick filter that narrows every perspective, and default tags per project</li><li>Select several tasks to edit, move or complete them together</li><li>Sync through Dropbox, or through any folder another tool keeps in sync</li><li>Back up to a file and restore from it; deleted tasks can be brought back</li><li>Undo and redo</li></ul>
     </section>
     <section aria-labelledby="before">
       <h2 id="before">Before you install</h2>
@@ -288,32 +288,32 @@ devices=dri;</pre>
     <section aria-labelledby="new">
       <h2 id="new">What's new</h2>
       <div class="release">
-        <h3>FocusFlow 0.2.3 <time datetime="2026-12-22">22 December 2026</time></h3>
-        <p>Fixes the app freezing, sometimes, when leaving a note in the inspector.</p>
-<ul><li>Every date can be typed in words, such as tomorrow, 3 days, 1 year, fri or 25 dec.</li><li>Delete Now in Recently Deleted removes tasks for good, on every device.</li><li>An action moved to another project, flagged or tagged stays in the list, faded, until you go to another view.</li><li>Tags are picked in the open row, and repeat settings live in the inspector.</li><li>Projects lists nothing until a folder or project is picked, and picking a perspective closes the search.</li></ul>
+        <h3>FocusFlow 0.2.4 <time datetime="2026-12-24">24 December 2026</time></h3>
+        <p>Fixes the list jumping to the top when you check off an action, and adds undo.</p>
+<ul><li>Ctrl+Z takes back the last change, such as a wrong drag, a delete or a new date, and Ctrl+Shift+Z does it again.</li><li>A Focus button at the top shows only the selected project or folder.</li><li>Right click a project or folder beside the Projects list to focus on it or delete it.</li><li>Deleting a project asks first, and a folder that still has projects in it cannot be deleted.</li><li>Search opens with Ctrl+F.</li><li>The Review perspective is gone, so Completed is now Ctrl+7 and Deleted Ctrl+8.</li></ul>
       </div>
       <details class="older">
         <summary>Earlier releases</summary>
         <div class="release">
+        <h3>FocusFlow 0.2.3 <time datetime="2026-12-22">22 December 2026</time></h3>
+        <p>Fixes the app freezing, sometimes, when leaving a note in the inspector.</p>
+<ul><li>Every date can be typed in words, such as tomorrow, 3 days, 1 year, fri or 25 dec.</li><li>Delete Now in Recently Deleted removes tasks for good, on every device.</li><li>An action moved to another project, flagged or tagged stays in the list, faded, until you go to another view.</li><li>Tags are picked in the open row, and repeat settings live in the inspector.</li><li>Projects lists nothing until a folder or project is picked, and picking a perspective closes the search.</li></ul>
+      </div><div class="release">
         <h3>FocusFlow 0.2.2 <time datetime="2026-12-21">21 December 2026</time></h3>
         <p>An action whose start or due date you change stays in the list until you go to another view, even when its new dates no longer fit that view.</p>
       </div><div class="release">
         <h3>FocusFlow 0.2.1 <time datetime="2026-12-21">21 December 2026</time></h3>
         <p>An action you check off stays in the list, checked, until you go to another view, instead of disappearing at once when completed actions are hidden.</p>
-      </div><div class="release">
-        <h3>FocusFlow 0.2.0 <time datetime="2026-12-21">21 December 2026</time></h3>
-        <p>Quick Entry adds a task to the Inbox or any project from a small window (Ctrl+N). A new action added next to a selected task goes into that task&#x27;s project and starts with its dates.</p>
-<p>Sync runs every few minutes instead of after every change, and the sync button shows where and when this device last synced. Notes save after a minute or when you leave them. The Dropbox sign-in is kept after the app&#x27;s rename, and can be renewed from the sync settings.</p>
       </div>
       </details>
     </section>
     </div>
     <aside class="card" aria-label="Details">
       <dl class="facts">
-        <dt>Version</dt><dd>0.2.3</dd>
-        <dt>Updated</dt><dd>22 December 2026</dd>
-        <dt>Download</dt><dd>5.8 MB</dd>
-        <dt>Installed</dt><dd>14.2 MB</dd>
+        <dt>Version</dt><dd>0.2.4</dd>
+        <dt>Updated</dt><dd>24 December 2026</dd>
+        <dt>Download</dt><dd>6.1 MB</dd>
+        <dt>Installed</dt><dd>16.9 MB</dd>
         <dt>Category</dt><dd>Office</dd>
         <dt>Licence</dt><dd>LicenseRef-proprietary</dd>
         <dt>Runtime</dt><dd>org.gnome.Platform 51</dd>
