@@ -733,6 +733,17 @@ installation.
   digitalku`, and `/apps/focusflow/` says 0.2.3. The Flatpak build was not
   installed or opened; the freeze was not reproduced, and the changes were
   tried with `cargo run`.
+- **Catalogger 1.6.0**, 2026-12-24 (`v1.6.0`, commit `116e409`, pushed
+  with `main` before the build): a new folder or file is selected and
+  scrolled to; typing opens a small field that finds among the items on
+  screen, and the big search opens only from Ctrl+F or its button; setting
+  a thumbnail, tag or rating no longer jumps to the top. Published as
+  stable `f7c347fb5f71d51f7db1f1991337aa90ce20489f7a3218e302510feb147b7301`
+  (build `b8c61f7d…`), nothing deleted from the bucket; 4.3 MB to
+  download, 9.5 MB installed, 0.67 MB delta from 1.5.0.
+  `flatpak remote-info` said 1.6.0 after `flatpak update --appstream
+  digitalku`, and `/apps/catalogger/` says 1.6.0. The screenshots are
+  unchanged. The Flatpak build was not installed or opened.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
