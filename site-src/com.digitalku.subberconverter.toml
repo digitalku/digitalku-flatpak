@@ -1,0 +1,13 @@
+order = 90
+slug = "subberconverter"
+card = "Turn videos into small audio files for Subber, which makes the subtitles. The videos stay on your computer."
+schema_category = "MultimediaApplication"
+links = ["vcs-browser"]
+
+notes = [
+  "SubberConverter is a companion to Subber and does not make subtitles itself. Install Subber separately, from github.com/digitalku/subber.",
+  "SubberConverter only reads your videos. The audio file is written next to each one, or in a folder you choose, and nothing leaves your computer.",
+]
+
+[why]
+"filesystems:host" = "Reads the videos you open and writes the audio file next to each one."

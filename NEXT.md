@@ -1,6 +1,6 @@
 # Where this stands
 
-Last worked on 2026-12-20. Read this, then README.md. A release follows
+Last worked on 2026-12-25. Read this, then README.md. A release follows
 RELEASING.md.
 
 ## Done
@@ -758,6 +758,28 @@ installation.
   digitalku`, and `/apps/focusflow/` says 0.2.4. The Flatpak build was
   opened from a throwaway installation in a headless session before it was
   published: adding a task and undoing it worked.
+- **SubberConverter 0.1.0**, 2026-12-25, the remote's ninth application
+  (`../../subberconverter`, commit `fc27fd0`, tag `v0.1.0`, pushed with
+  branch `main` to `github.com/digitalku/subberconverter`, public, which its
+  page links as Source code). The companion of Subber
+  (`github.com/digitalku/subber`, not on this remote): it extracts the audio
+  of videos into the `.subber.flac` files Subber takes. Python with GTK 4 and
+  libadwaita; Python, PyGObject and ffmpeg all come from the GNOME runtime,
+  so the build compiles and bundles nothing. Licence GPL-3.0-or-later.
+  Listed with `apps/com.digitalku.subberconverter.conf`,
+  `site/icons/com.digitalku.subberconverter.{svg,png}` and
+  `site-src/com.digitalku.subberconverter.toml` (slug `subberconverter`,
+  order 90). Four screenshots (files, done, converting, welcome) in
+  `site/screenshots/com.digitalku.subberconverter/0.1.0/`, sent to the
+  bucket alone before the build; its composed AppStream holds all four. They
+  are taken headless by `packaging/screenshots.py` in its repository.
+  Published as stable
+  `45ba963468d319758d39aaf90598370159137e47ba2fa84af2713d79c57b7674`
+  (build `fdeeda34…`), nothing deleted; 186 kB to download, 316 kB
+  installed. Its acceptance tests passed inside the Flatpak before it was
+  published. A throwaway installation installed it from the live
+  `.flatpakref` in 2.5 s, converted a file and opened its window, and
+  `/apps/subberconverter/` answers 200.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
