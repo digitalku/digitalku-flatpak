@@ -782,7 +782,7 @@ installation.
   `/apps/subberconverter/` answers 200.
 
 - **Termul 0.4.0**, 2026-12-26 (`../termul`, commit `24d8691`, tag
-  `v0.4.0`): keys sealed in the TPM (`name.tpm` in `~/.ssh`) are used through
+  `v0.4.0`, pushed with branch `main`): keys sealed in the TPM (`name.tpm` in `~/.ssh`) are used through
   ssh-tpm-agent, with a new permission for its socket
   (`xdg-run/ssh-tpm-agent.sock`); keys stored in Termul can be edited, and
   those without a public half are listed, so they can be deleted. Published
