@@ -11,6 +11,7 @@ notes = [
 [why]
 "shared:network" = "Connects to your servers over SSH."
 "sockets:ssh-auth" = "Uses the keys loaded in your SSH agent."
+"filesystems:xdg-run/ssh-tpm-agent.sock" = "Uses keys sealed in this computer's TPM, through ssh-tpm-agent."
 "filesystems:~/.ssh:ro" = "Reads your SSH config and keys."
 "devices:all" = "Reaches YubiKey and other FIDO2 security keys (/dev/hidraw*)."
 "sockets:pcsc" = "Reaches smart cards."

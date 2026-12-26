@@ -1,6 +1,6 @@
 # Where this stands
 
-Last worked on 2026-12-25. Read this, then README.md. A release follows
+Last worked on 2026-12-26. Read this, then README.md. A release follows
 RELEASING.md.
 
 ## Done
@@ -780,6 +780,20 @@ installation.
   published. A throwaway installation installed it from the live
   `.flatpakref` in 2.5 s, converted a file and opened its window, and
   `/apps/subberconverter/` answers 200.
+
+- **Termul 0.4.0**, 2026-12-26 (`../termul`, commit `24d8691`, tag
+  `v0.4.0`): keys sealed in the TPM (`name.tpm` in `~/.ssh`) are used through
+  ssh-tpm-agent, with a new permission for its socket
+  (`xdg-run/ssh-tpm-agent.sock`); keys stored in Termul can be edited, and
+  those without a public half are listed, so they can be deleted. Published
+  as stable
+  `c6c408bf45e5948f5361eabe79a46d7a3269a3269479d7c44fe4d5ff395d168d` (app
+  commit `f6c0d1dd…`), nothing deleted from the bucket; 1.3 MB to download,
+  2.8 MB installed. The delta from 0.3.0 is **166,645 bytes**
+  (`deltas/+X/…-xs…`). `flatpak remote-info` said 0.4.0 after `flatpak
+  update --appstream digitalku`, and `/apps/termul/` says 0.4.0. Not tried
+  in an isolated installation, and a login with a real TPM key from
+  Termul's window was not tried before publishing.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
