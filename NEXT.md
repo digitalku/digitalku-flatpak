@@ -1,6 +1,6 @@
 # Where this stands
 
-Last worked on 2026-12-26. Read this, then README.md. A release follows
+Last worked on 2026-12-31. Read this, then README.md. A release follows
 RELEASING.md.
 
 ## Done
@@ -794,6 +794,18 @@ installation.
   update --appstream digitalku`, and `/apps/termul/` says 0.4.0. Not tried
   in an isolated installation, and a login with a real TPM key from
   Termul's window was not tried before publishing.
+- **Catalogger 1.7.0**, 2026-12-31 (`v1.7.0`, commit `1172ab8`, pushed
+  with `main` before the build): a folder's items sorted by name, date
+  modified, size or type, from Sort By in the menus or by clicking the
+  list's headers. Published as stable
+  `3a9978bd0b42a2b453f913e49a24300088c3d62790b06baa443be407d401b75d`
+  (build `b5e7c6a1…`), nothing deleted from the bucket; 4.3 MB to download,
+  9.5 MB installed, 0.84 MB delta from 1.6.0. `flatpak remote-info` said
+  1.7.0 after `flatpak update --appstream digitalku`, and
+  `/apps/catalogger/` says 1.7.0. The screenshots are unchanged. The build
+  was tried headless from a throwaway installation before publishing
+  (sorting works on GNOME 51's GTK); the update of an installed copy was not
+  tried.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
