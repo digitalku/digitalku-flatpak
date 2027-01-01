@@ -806,6 +806,19 @@ installation.
   was tried headless from a throwaway installation before publishing
   (sorting works on GNOME 51's GTK); the update of an installed copy was not
   tried.
+- **FocusFlow 0.2.5**, 2027-01-01 (`v0.2.5`, commit `d52f390`, pushed
+  with `main` to `github.com/digitalku/focusflow` before publishing):
+  subtasks can have their own start and due dates; Go to Task in Project in
+  the right-click menu, or `g`; a task added next to a subtask is a subtask
+  too, in every view. Published as stable
+  `1d7f21eca5f4e7a845a2748e13272821c8aacef76e29f402e12e98906688006a`
+  (build `bef575e3…`), nothing deleted from the bucket; 6.1 MB to
+  download, 16.9 MB installed, 0.96 MB delta from 0.2.4.
+  `flatpak remote-info` said 0.2.5 after `flatpak update --appstream
+  digitalku`, and `/apps/focusflow/` says 0.2.5. The Flatpak build was
+  only opened, from a throwaway installation on a headless display; the
+  features were tried in the development build. The update of an installed
+  copy was not tried.
 
 **Signing.** The pinentry window a background process opens can time out
 unseen. Before `init.sh` or `publish.sh`, prime the agent from your own
